@@ -356,7 +356,7 @@ function deriveCharacteristicFromCipher(_auto = false) {
   state.selectedOutputDiff = best.outputDiff;
   byId<HTMLInputElement>('outDiff').value = hex2(best.outputDiff);
   byId<HTMLInputElement>('outDiff').title = 'Endpoint differential; sums all intermediate trails. Model assumptions are shown below.';
-  let detail = 'Attacker view: public S-box and permutation only. Independent uniform round-input model; this is not the exact probability for the victim key.';
+  let detail = 'Attacker view: public S-box and permutation only. Independent uniform round-input model; this is not the exact probability for the victim key, which may be zero or larger when dependent-key constraints make trails impossible or reinforce them.';
   if (instructor) {
     const trail = exactTrails(state.spnKey, state.selectedInputDiff).find(t => t.differences[3] === best.outputDiff)!;
     detail = `Instructor-assisted: inspected hidden intermediate states for all 256 inputs (${state.selectedInputDiff ? 128 : 256} unordered pairs). Endpoint count ${best.count}/256. One contributing trail ${trail.differences.map(hex2).join(' → ')} has count ${trail.count}/256; the endpoint sums every contributing trail.`;
