@@ -1,0 +1,95 @@
+{
+  "recordedAt": "2026-12-13T07:41:56.874Z",
+  "baselinePassed": true,
+  "baselineArtifactSha256": "2922717d3501cd7ddbd3970e299aafc8e36dc2cbbafda08a8966274a4e42d88f",
+  "sourceSha256": "c95da79167cec19936efc6fb8559b584e69a014a95be976801189c8fa8df59fd",
+  "mutations": [
+    {
+      "name": "wrong K4 accepted",
+      "owner": "rejects a wrong byte and malformed recovery results",
+      "mutantArtifactSha256": "7166066587d8e730acc262184ba29a39caa972c26ec298782debd4530f5f41c9",
+      "killed": true
+    },
+    {
+      "name": "every one-byte result accepted",
+      "owner": "rejects a wrong byte and malformed recovery results",
+      "mutantArtifactSha256": "d00bc9daae73b15a9dad884efa3225c0e77dba99a9bc056a75467075b5db9874",
+      "killed": true
+    },
+    {
+      "name": "wrong unique leader enters the teaching distribution",
+      "owner": "rejects ineligible keys until it samples from the declared distribution",
+      "mutantArtifactSha256": "cff7bcd827977cc7d87bf8c322a46b759f98e22370fb04b57abc5b6823e21027",
+      "killed": true
+    },
+    {
+      "name": "tie containing K4 enters the teaching distribution",
+      "owner": "rejects ineligible keys until it samples from the declared distribution",
+      "mutantArtifactSha256": "9f84f880443ccb1ea7a578aff7b4da9a7859930f718fc1543128d0e2c8566462",
+      "killed": true
+    },
+    {
+      "name": "conditioning removed",
+      "owner": "rejects ineligible keys until it samples from the declared distribution",
+      "mutantArtifactSha256": "903b835a200ed5b08db889fd9d5f6127b7513eb4418526ae750c5c51cbcfa67f",
+      "killed": true
+    },
+    {
+      "name": "chosen difference changed",
+      "owner": "returns all 128 distinct chosen pairs and the public conditional model",
+      "mutantArtifactSha256": "13469033598566dd22b153af5bd98293e0229273dd84894f7523ec5749f2f1b0",
+      "killed": true
+    },
+    {
+      "name": "last chosen pair omitted",
+      "owner": "returns all 128 distinct chosen pairs and the public conditional model",
+      "mutantArtifactSha256": "1b7975e2767f02a6bb0e58748274e1a0997cb9980fc8ac5d3f77e9f72056e2da",
+      "killed": true
+    },
+    {
+      "name": "ranking target changed",
+      "owner": "rejects ineligible keys until it samples from the declared distribution",
+      "mutantArtifactSha256": "92c12c8a3ccb0241637fa036e2ad2d760122be3391a629ad0a84587222d2a2bc",
+      "killed": true
+    },
+    {
+      "name": "second codebook call permitted",
+      "owner": "fails closed on invalid or repeated oracle calls",
+      "mutantArtifactSha256": "d6d6bc8de0c8feef47bdcd2b84af431c0ef71026ad226dedab9c9790f948fbab",
+      "killed": true
+    },
+    {
+      "name": "two-byte recovery accepted",
+      "owner": "rejects a wrong byte and malformed recovery results",
+      "mutantArtifactSha256": "c9656d27105b50a5500151c2ddf90a69cb62275fba9fc2353fe8ba5a38344774",
+      "killed": true
+    },
+    {
+      "name": "hidden K4 leaked by info",
+      "owner": "returns all 128 distinct chosen pairs and the public conditional model",
+      "mutantArtifactSha256": "11b9ce1f562482b5662762681f9470f428bf4c9d6af9a97fe3e0bca9b42e3502",
+      "killed": true
+    },
+    {
+      "name": "page S-box not restored",
+      "owner": "reproduces the independent fixture and restores the page S-box",
+      "mutantArtifactSha256": "94820f156cc4920e68b85b9f3bbac858a4927ce7a22cba774c54745a7fca0628",
+      "killed": true
+    },
+    {
+      "name": "pairs argument ignored",
+      "owner": "fails closed on invalid or repeated oracle calls",
+      "mutantArtifactSha256": "f28bea8eeec3a681a7e5571d0d31d19d7a71cf542ac6adde9ed80e2488b0cba3",
+      "killed": true
+    },
+    {
+      "name": "info argument ignored",
+      "owner": "fails closed on invalid or repeated oracle calls",
+      "mutantArtifactSha256": "83bb11092a38cd736ef68a4923fe2684b4c1c3153fb4d979409786ef4af3612e",
+      "killed": true
+    }
+  ],
+  "restored": true,
+  "restoredArtifactSha256": "2922717d3501cd7ddbd3970e299aafc8e36dc2cbbafda08a8966274a4e42d88f",
+  "allKilled": true
+}

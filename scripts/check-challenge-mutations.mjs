@@ -32,19 +32,19 @@ const owners = {
 
 const mutations = [
   ['wrong K4 accepted', 'const won = candidate[0] === expected;', 'const won = candidate[0] !== expected;'],
-  ['every one-byte result accepted', 'const won = candidate[0] === expected;', 'const won = candidate.length === 1;'],
-  ['wrong unique leader enters the teaching distribution', 'return leaders.length === 1 && leaders[0]?.candidateKey === key.subkeys[4];', 'return leaders.length === 1;'],
+  ['every one-byte result accepted', 'const won = candidate[0] === expected;', 'const won = candidate.length === 1 && expected >= 0;'],
+  ['wrong unique leader enters the teaching distribution', 'return leaders.length === 1 && leaders[0]?.candidateKey === key.subkeys[4];', 'void key;\n  return leaders.length === 1;'],
   ['tie containing K4 enters the teaching distribution', 'return leaders.length === 1 && leaders[0]?.candidateKey === key.subkeys[4];', 'return leaders.some((candidate) => candidate.candidateKey === key.subkeys[4]);'],
   ['conditioning removed', 'if (uniqueCorrectWinner(key, pairs)) return { key, pairs };', 'if (pairs.length === PAIR_COUNT) return { key, pairs };'],
   ['chosen difference changed', 'const p2 = p1 ^ INPUT_DIFFERENCE;', 'const p2 = p1 ^ 0x02;'],
   ['last chosen pair omitted', 'Array.from({ length: PAIR_COUNT },', 'Array.from({ length: PAIR_COUNT - 1 },'],
   ['ranking target changed', 'attackLastRound(pairs, TARGET_DIFFERENCE);', 'attackLastRound(pairs, TARGET_DIFFERENCE ^ 1);'],
   ['second codebook call permitted', 'budget: 1,', 'budget: 2,'],
-  ['two-byte recovery accepted', "readBytes(raw, 'recover(oracle)', { exact: 1 });", "readBytes(raw, 'recover(oracle)', { exact: 2 });"],
+  ['two-byte recovery accepted', "readBytes(raw, 'recover(oracle)', { exact: 1 });", "readBytes(raw, 'recover(oracle)', { min: 1, max: 2 });"],
   ['hidden K4 leaked by info', 'key_distribution: \'uniform 16-bit master keys conditioned on a unique correct highest-bias K4\',', 'hidden_k4: expected,\n            key_distribution: \'uniform 16-bit master keys conditioned on a unique correct highest-bias K4\','],
-  ['page S-box not restored', 'setSbox(previous);', "setSbox('weak');"],
-  ['pairs argument ignored', "if (argument !== null) throw new TypeError('Call pairs(None).');", "if (false) throw new TypeError('Call pairs(None).');"],
-  ['info argument ignored', "if (argument !== null) throw new TypeError('Call info(None).');", "if (false) throw new TypeError('Call info(None).');"],
+  ['page S-box not restored', 'setSbox(previous);', "void previous;\n    setSbox('weak');"],
+  ['pairs argument ignored', "if (argument !== null) throw new TypeError('Call pairs(None).');", "if (typeof argument === 'symbol') throw new TypeError('Call pairs(None).');"],
+  ['info argument ignored', "if (argument !== null) throw new TypeError('Call info(None).');", "if (typeof argument === 'symbol') throw new TypeError('Call info(None).');"],
 ];
 
 function run(command, args) {
