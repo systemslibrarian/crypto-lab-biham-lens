@@ -2,7 +2,7 @@
 
 ## What It Is
 
-**Differential cryptanalysis** is a chosen-plaintext attack on block ciphers that exploits how plaintext differences propagate through encryption to recover key material. Co-invented by Eli Biham and Adi Shamir in 1990, it fundamentally transformed cryptography by proving that large key sizes and block sizes alone do not guarantee security — the underlying mathematical structure must be carefully designed. The first two panels demonstrate a statistical attack on a simplified 4-round SPN. The FEAL-4 panel applies round peeling to a published cipher with a probability-1 differential.
+**Differential cryptanalysis** is a chosen-plaintext attack on block ciphers that exploits how plaintext differences propagate through encryption to recover key material. Co-invented by Eli Biham and Adi Shamir in 1990, it fundamentally transformed cryptography by proving that large key sizes and block sizes alone do not guarantee security — the underlying mathematical structure must be carefully designed. The first two panels demonstrate a statistical attack on a simplified 4-round SPN. The FEAL-4 panel applies round peeling to a published cipher with a probability-1 differential. The final Challenge lets students implement and measure the toy last-round recovery in Python.
 
 The toy’s strong S-box is PRESENT’s S-box; the PRESENT tab runs the full PRESENT-80 cipher and its reversible key schedule.
 
@@ -22,6 +22,21 @@ Differential cryptanalysis is relevant as a cryptanalytic tool in these scenario
 **[systemslibrarian.github.io/crypto-lab-biham-lens](https://systemslibrarian.github.io/crypto-lab-biham-lens/)**
 
 The interactive browser demo lets you collect ciphertext pairs from a toy 4-round SPN cipher and run a real last-round key recovery attack. You choose plaintext differences, collect ~500 ciphertext pairs corresponding to those differences, and the demo analyzes the statistical bias in the resulting pairs to recover the last round's 8-bit subkey. The demo includes visualizations of how differences propagate through S-box substitution and bit permutation, interactive exploration of the Difference Distribution Table (DDT), and a historical timeline of the attack's discovery and impact.
+
+## Exhibits
+
+1. **Differential Trace** — follow one plaintext difference through every key XOR, S-box, and permutation.
+2. **Live Attack** — collect chosen pairs, rank every final-byte candidate, and inspect fixed-key versus public-model probabilities.
+3. **FEAL-4** — peel four rounds from 20 chosen plaintexts and test equivalent material on unseen ciphertexts.
+4. **PRESENT** — run the full cipher, inspect its S-box bounds, and unwind a known final round key.
+5. **S-box Analysis** — enumerate the DDT and compare the toy and PRESENT substitutions.
+6. **Historical Impact** — place the public attack and DES design history in sequence.
+7. **Why Serpent Survived** — compare design margins without turning them into immunity claims.
+8. **Challenge** — implement `recover(oracle) -> bytes` in Python and measure exact one-byte K4 recovery under the declared conditional teaching distribution.
+
+## Python Challenge kit
+
+Download `biham-lens-python-kit.zip` from the Challenge panel, or use [`python/`](./python/). The dependency-free kit mirrors the browser oracle and contains a starter, worked recovery, shared 16-block fixture, five tests, and a native experiment runner. Each trial samples a fresh master key uniformly from the public subset where the correct K4 is the unique highest-bias candidate over all 128 distinct chosen pairs. That condition is part of the experiment, not a generic uniform-key success claim.
 
 ### FEAL-4 extension
 
@@ -74,15 +89,17 @@ npm run dev
 
 ## Build & Verify
 
-Verified on this revision: **42 unit tests passed, 0 failed, 0 skipped** (`node --import tsx --test`); **44 browser tests passed, 0 failed, 0 skipped, 0 flaky**, with `--retries=0`. The build also passes both publishing-command tests. The act-6 negative-claim test records Worker seconds as an annotation, not a performance gate.
+Verified on this revision: **49 unit tests passed, 0 failed, 0 skipped** (`node --import tsx --test`); **5 Python-kit tests passed**; **53 browser tests passed, 0 failed, 0 skipped, 0 flaky**, with `--retries=0`. The build also passes both publishing-command tests. The act-6 negative-claim test records Worker seconds as an annotation, not a performance gate.
 
 ```bash
 npm ci
 npm run typecheck
 npm test
+python3 -m unittest discover -s python/tests -v
 npm run build
 npx playwright install chromium
 npm run test:a11y -- --retries=0
+npm run test:challenge-mutations
 node scripts/check-present-mutations.mjs
 ```
 
@@ -96,6 +113,14 @@ PRESENT uses [Bogdanov et al., CHES 2007](https://crypto.orange-labs.fr/papers/c
 | FFFFFFFFFFFFFFFF | FFFFFFFFFFFFFFFFFFFF | 3333DCD3213210D2 |
 
 Labelled independent cross-checks (not published vectors): `0123456789ABCDEF / 00112233445566778899 → 1A6D783F0C184F4D`; `FEDCBA9876543210 / 0123456789ABCDEF0123 → CB7D344F360DE3B1`. The tests also check every permutation position, all byte-table inputs, every key-register reversal, exhaustive S-box facts, and three complete searches whose real suffixes are in the upper half. Browser tests recompute the cipher using a separate table-driven implementation, test fail-closed paths, and scan every act at desktop and 320px. Existing SPN and FEAL gates remain in place. Mutation evidence records builds, assertion kills, restored hashes and restored passing tests.
+
+## Primary Sources
+
+- **Differential Trace, Live Attack, S-box Analysis, and Challenge:** Eli Biham and Adi Shamir, “Differential Cryptanalysis of DES-like Cryptosystems,” LNCS (1991), pp. 2–21, [doi:10.1007/3-540-38424-3_1](https://doi.org/10.1007/3-540-38424-3_1).
+- **Live Attack and Challenge dependency boundary:** Anne Canteaut, Eran Lambooij, Samuel Neves, Shahram Rasoolzadeh, Yu Sasaki, and Marc Stevens, “Refined Probability of Differential Characteristics Including Dependency Between Multiple Rounds,” *IACR Transactions on Symmetric Cryptology* (2017), pp. 203–227, [doi:10.46586/tosc.v2017.i2.203-227](https://doi.org/10.46586/tosc.v2017.i2.203-227).
+- **Live Attack and Challenge trail verification:** Thomas Peyrin, Quan Quan Tan, Hongyi Zhang, and Chunning Zhou, “Trail-Estimator: An Automated Verifier for Differential Trails in Block Ciphers,” *IACR Transactions on Symmetric Cryptology* 2025(3), pp. 475–515, [doi:10.46586/tosc.v2025.i3.475-515](https://doi.org/10.46586/tosc.v2025.i3.475-515).
+- **FEAL-4:** Sean Murphy, “The cryptanalysis of FEAL-4 with 20 chosen plaintexts,” *Journal of Cryptology* 2(3) (1990), pp. 145–154, [doi:10.1007/bf00190801](https://doi.org/10.1007/bf00190801).
+- **PRESENT and S-box Analysis:** A. Bogdanov, L. R. Knudsen, G. Leander, C. Paar, A. Poschmann, M. J. B. Robshaw, Y. Seurin, and C. Vikkelsoe, “PRESENT: An Ultra-Lightweight Block Cipher,” LNCS (2007), pp. 450–466, [doi:10.1007/978-3-540-74735-2_31](https://doi.org/10.1007/978-3-540-74735-2_31).
 
 
 ---

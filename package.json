@@ -11,7 +11,8 @@
     "test": "node --import tsx --test src/**/*.test.ts",
     "test:a11y": "playwright test",
     "deploy": "gh workflow run pages.yml --repo systemslibrarian/crypto-lab-biham-lens --ref main",
-    "test:publish-request": "node --test tests/publish-request.node.mjs"
+    "test:publish-request": "node --test tests/publish-request.node.mjs",
+    "test:challenge-mutations": "node scripts/check-challenge-mutations.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -20,5 +21,8 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b70969fc88ded0ca8c983a9d1874f720072fbbd8"
   }
 }

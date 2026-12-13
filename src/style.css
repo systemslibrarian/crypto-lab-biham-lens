@@ -1688,3 +1688,65 @@ h4 {
   border-radius: 6px;
 }
 #differentialMode:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; }
+
+.challenge-callout {
+  margin: 0 clamp(1rem, 4vw, 2rem) 1rem;
+  border: 1px solid var(--accent-tertiary);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent-tertiary) 9%, var(--bg-secondary));
+}
+.challenge-callout a {
+  display: block;
+  padding: .72rem 1rem;
+  color: var(--text-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+.challenge-callout a:hover { background: color-mix(in srgb, var(--accent-tertiary) 9%, transparent); }
+
+#challenge {
+  --bg: var(--bg-primary);
+  --bg-raised: var(--bg-secondary);
+  --surface: var(--bg-secondary);
+  --surface-2: var(--bg-tertiary);
+  --surface-3: #30304f;
+  --text: var(--text-primary);
+  --text-dim: var(--text-secondary);
+  --text-muted: var(--text-secondary);
+  --accent: var(--accent-tertiary);
+  --accent-hover: #66ebff;
+  --accent-ink: #071216;
+  --neutral: var(--text-secondary);
+  --neutral-bg: var(--bg-tertiary);
+  --warning-bg: #37260f;
+  --alarm: var(--danger);
+  --alarm-bg: #3a1520;
+  --alarm-ink: #ffd9e0;
+  --ok: var(--success);
+  --ok-bg: #0b2b1c;
+  --ok-ink: #c8f9df;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.lecture-reading {
+  width: min(1200px, calc(100% - 2rem));
+  margin: 2rem auto;
+  padding: 1.25rem;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--bg-secondary);
+}
+.lecture-reading h2 { margin-bottom: .4rem; }
+.lecture-reading > p { color: var(--text-secondary); }
+.reading-list { display: grid; gap: 1rem; margin: 1rem 0 0; padding-left: 1.4rem; }
+.reading-list li { padding-left: .25rem; color: var(--text-primary); }
+.reading-list a { color: var(--accent-tertiary); overflow-wrap: anywhere; }
+.reading-refs { display: block; color: var(--accent-secondary); font-weight: 700; }
+.reading-why { margin: .25rem 0 0; color: var(--text-secondary); }
+
+@media (max-width: 480px) {
+  #challenge { padding: 1rem .5rem; }
+  .lecture-reading { width: calc(100% - 1rem); padding: 1rem .75rem; }
+}

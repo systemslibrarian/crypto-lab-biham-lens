@@ -23,6 +23,7 @@ import { seed as seedRng, getSeed as getRngSeed } from './crypto/rng.js';
 import { getPermutation } from './crypto/permutation.js';
 import { initFealTab } from './feal-tab.js';
 import { initPresentTab } from './present-tab.js';
+import { readingSectionMarkup } from './reading.js';
 
 // ============================================================================
 // Application State
@@ -52,6 +53,31 @@ const state: AppState = {
   traceVisibleCount: 1,
 };
 
+let challengeMount: Promise<void> | null = null;
+
+function mountChallenge(): Promise<void> {
+  challengeMount ??= import('./student-challenge.js').then(({ mountBihamChallenge }) => {
+    const panel = byId<HTMLElement>('challenge');
+    if (!panel.querySelector('#student-code')) mountBihamChallenge(panel);
+  });
+  return challengeMount;
+}
+
+function activateFragment(): void {
+  const fragment = location.hash.slice(1);
+  if (!fragment) return;
+  if (fragment === 'attack-challenge' || fragment === 'student-adversary') {
+    history.replaceState(null, '', '#challenge');
+    switchTab('challenge');
+    return;
+  }
+  if (fragment === 'challenge' || fragment.startsWith('share=')) {
+    switchTab('challenge');
+    return;
+  }
+  if (document.querySelector(`.tab-button[data-tab="${CSS.escape(fragment)}"]`)) switchTab(fragment);
+}
+
 // ============================================================================
 // Initialization
 // ============================================================================
@@ -78,6 +104,10 @@ function initializeApp() {
   // Ground the attack's target Δ in the real cipher on first load so the
   // default value is a derived characteristic, not an opaque magic constant.
   deriveCharacteristicFromCipher(true);
+  byId<HTMLElement>('lecture-reading').innerHTML = readingSectionMarkup();
+  activateFragment();
+  window.addEventListener('hashchange', activateFragment);
+  document.documentElement.dataset.appReady = 'true';
 }
 
 function byId<T extends HTMLElement>(id: string): T {
@@ -103,6 +133,8 @@ function setupEventListeners() {
     button.addEventListener('click', () => {
       const tabName = button.getAttribute('data-tab')!;
       switchTab(tabName);
+      if (tabName === 'challenge') history.replaceState(null, '', '#challenge');
+      else if (location.hash === '#challenge') history.replaceState(null, '', location.pathname + location.search);
     });
   });
 
@@ -226,6 +258,7 @@ function switchTab(tabName: string) {
     selectedButton.setAttribute('aria-selected', 'true');
     selectedButton.setAttribute('tabindex', '0');
   }
+  if (tabName === 'challenge') void mountChallenge();
 }
 
 // ============================================================================

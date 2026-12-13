@@ -79,7 +79,7 @@ export function collectPairs(
  * @returns Array of results for all 256 candidate keys, sorted by bias
  */
 export function attackLastRound(
-  pairs: Array<{ c1: number; c2: number }>,
+  pairs: ReadonlyArray<{ c1: number; c2: number }>,
   expectedOutputDiff: number,
 ): AttackResult[] {
   const results: AttackResult[] = [];

@@ -26,3 +26,8 @@ lerna-debug.log*
 *.njsproj
 *.sln
 *.sw?
+
+# Python Challenge kit by-products
+__pycache__/
+*.py[cod]
+.venv/

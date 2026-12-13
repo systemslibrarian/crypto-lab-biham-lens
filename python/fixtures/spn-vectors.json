@@ -1,0 +1,24 @@
+{
+  "master_key": 152,
+  "input_difference": 1,
+  "target_difference": 18,
+  "expected_k4": 152,
+  "vectors": [
+    { "plaintext": 0, "ciphertext": 136 },
+    { "plaintext": 1, "ciphertext": 188 },
+    { "plaintext": 2, "ciphertext": 118 },
+    { "plaintext": 3, "ciphertext": 76 },
+    { "plaintext": 4, "ciphertext": 159 },
+    { "plaintext": 5, "ciphertext": 209 },
+    { "plaintext": 6, "ciphertext": 15 },
+    { "plaintext": 7, "ciphertext": 160 },
+    { "plaintext": 8, "ciphertext": 89 },
+    { "plaintext": 9, "ciphertext": 106 },
+    { "plaintext": 10, "ciphertext": 51 },
+    { "plaintext": 11, "ciphertext": 174 },
+    { "plaintext": 12, "ciphertext": 243 },
+    { "plaintext": 13, "ciphertext": 28 },
+    { "plaintext": 14, "ciphertext": 45 },
+    { "plaintext": 15, "ciphertext": 90 }
+  ]
+}

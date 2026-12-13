@@ -124,7 +124,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
 
   // Everything below is rendered by JS, so an empty shell would otherwise scan
   // clean. Assert the tab strip and the trace pipeline really populated.
-  await expect(page.locator('[role="tablist"] [role="tab"]')).toHaveCount(7);
+  await expect(page.locator('[role="tablist"] [role="tab"]')).toHaveCount(8);
   await expect(page.locator('#tracePipeline .trace-row')).toHaveCount(13);
   await expect(page.locator('#sboxGrid .sbox-cell')).toHaveCount(16);
   await expect(page.locator('#ddtGrid .ddt-cell')).toHaveCount(256);
@@ -360,7 +360,7 @@ async function openTab(page: Page, id: string): Promise<void> {
 /**
  * Drive the lab through the states that render content, scanning each.
  *
- * All six tabs are opened, because five are `display: none` at first paint.
+ * All eight tabs are opened, because seven are `display: none` at first paint.
  * Within them both branches of the attack verdict are reached — the weak S-box
  * recovering K4 (success card) and the strong PRESENT S-box failing to separate
  * the bias from noise (failure card) — because a gate that only ever sees the
@@ -520,6 +520,23 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   // --- Tab 6: why Serpent survived ---------------------------------------
   await openTab(page, 'serpent');
   await scan(page, `${theme} / serpent`);
+
+  // --- Final tab: Python Challenge ---------------------------------------
+  await openTab(page, 'challenge');
+  await expect(page.locator('#student-code')).toBeVisible({ timeout: 120_000 });
+  const disclosure = page.locator('#student-worked');
+  if ((await disclosure.getAttribute('open')) === null) await disclosure.locator('summary').click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-trials').fill('10');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 180_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await expect(page.locator('#lecture-reading')).toBeVisible();
+  await scan(page, `${theme} / Challenge exact recovery and Further reading`);
+  await page.locator('#student-code').fill('def recover(oracle) -> bytes:\n    return "wrong"\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+  await scan(page, `${theme} / Challenge fail-closed error`);
 
   // Both skip links are parked off-screen until focused; the focused rendering
   // is the only one that paints, so it is the only one worth measuring.
