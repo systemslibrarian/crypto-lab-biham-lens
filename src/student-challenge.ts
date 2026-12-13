@@ -51,7 +51,7 @@ export function mountBihamChallenge(panel: HTMLElement): void {
   mountStudentWorkspace(panel, {
     exercises: [exercise],
     kind: 'Recover',
-    level: 'Intermediate',
+    level: 'Advanced',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
     goal: 'Write a differential attack in Python and measure exact recovery of the toy cipher’s final mixing subkey.',
