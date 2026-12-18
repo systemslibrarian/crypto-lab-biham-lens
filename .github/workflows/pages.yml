@@ -1,82 +1,144 @@
 name: Deploy to GitHub Pages
+
 on:
   push:
+    branches:
+      - main
+  pull_request:
     branches: [main]
+  workflow_dispatch:
+
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
 concurrency:
-  group: pages-main
-  cancel-in-progress: false
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          fetch-depth: 2
-          persist-credentials: false
-      - name: Verify the authorized source
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: No reviewed-release bypass in any workflow
+        # Fleet rule, 2026-11-30, reason corrected the same day. A one-time
+        # "reviewed release" path swapped the ordinary gate for a narrower
+        # substitute, so a green Pages run proved nothing about the unit,
+        # accessibility or mutation suites. This step greps the CHECKOUT, which is
+        # the point of putting it here: the sweep that removed those paths greped
+        # working trees last fetched eleven days earlier, so it read 41 labs as
+        # clean whose pins were already upstream and left 19 more carrying a live
+        # bypass on main. An earlier version of this comment blamed the publisher
+        # for re-adding them within hours; that was this sweep's own stale-clone
+        # error, not a re-add. The bracket in each pattern stops this step matching
+        # its own source.
         run: |
           set -euo pipefail
-          [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]]
-          [[ "$(git rev-parse HEAD^)" = 'acf42d8029fb681cf6e9a8bd20788f5d17787cdc' ]]
-          source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/pages.yml"' | sha256sum | cut -d ' ' -f 1)
-          test "$source" = 'b7a5d0aa5074edad7cc2950ef03d75c66e471998c6a4bb93de7eb89e9c73536d'
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+          if grep -rInE '[R]EVIEWED_FIX|[R]EVIEWED_PRESENTATION|[c]lassroom_release' .github/workflows; then
+            echo "::error::a reviewed-release flag is back in a workflow - the ordinary gate must not be skippable"
+            exit 1
+          fi
+          if grep -rInE 'github\.event\.[b]efore' .github/workflows; then
+            echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
+            exit 1
+          fi
+      - name: Setup Node
+        uses: actions/setup-node@v7
         with:
-          node-version: 24.24.0
+          node-version: 20
           cache: npm
-      - run: npm ci
-      - name: Check the reviewed classroom behavior and accessibility
-        run: |
-          set -euo pipefail
-          npm run typecheck
-          node --import tsx --test src/__tests__/reading.test.ts
-          npm run build
-          npx playwright install chromium
-          npx playwright test e2e/des-data-and-work.spec.ts --workers=1
-      - name: Match the authorized build
-        run: |
-          set -euo pipefail
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          b52134d1fe099edc17100e8a8b582591b66823a3beded7c06e6ebc667ba91290  dist/assets/index-B7euI9SN.css
-          82bc2b49d2eb324662a26fd16b0e1d886a7fe233b44cdc6290cfbcc812131d9f  dist/assets/index-CXo9dPUw.js
-          bdf9ddcb1b4d435f2387dbeab9b540d4a2822ea702281a7f1a62e96fe689e508  dist/assets/index-CXo9dPUw.js.map
-          d24007b991c2afc6063dadc1e39b5b8a45ed02eaed44d9699faee86014b443ef  dist/assets/runtime-B8enMmeW.js
-          e876115b447c2ceb02b3dc0036ac69263f98071728fa623e5e541888529c50d5  dist/assets/runtime-B8enMmeW.js.map
-          edbfa53e7a15b6bff4e73e3268c33f82d7ca143eaee124f67f68ba09028687ce  dist/assets/student-challenge-D6Gg0KbA.js
-          e23f3302ed085634b89467c840f61fda191033c8ce2bc6126087a971ce9e0cdd  dist/assets/student-challenge-D6Gg0KbA.js.map
-          d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66  dist/assets/student-challenge-NOx6E4nN.css
-          fd35130fceaa539494cca8dd22d07aa5a6df6da687e608aaef8cb1aba06f3d30  dist/assets/worker-7whlVuoE.js
-          9ca81ed9615803fa45b864cfb3a29c66bb91558c425e48d308d7f82bef1bc7cd  dist/assets/worker-7whlVuoE.js.map
-          f97eb034dee01e2c7af54f5ba6770cb3d48a00297d6a6388f58523182e68359b  dist/assets/worker-CM4s-Omi.js
-          ac4f476e9fb95ceb60db0d9121c815a94c9d52a3239ae0338def31fbad0bbe32  dist/assets/worker-CM4s-Omi.js.map
-          fe5013d8df71850d5285adcc301f58e3937ebfef5ad91746483aedaa050674d7  dist/biham-lens-python-kit.zip
-          ceeac38434be7a3b4d0f68b8cd8aa2b9ae78c260d6343087c6e095f8031ce4ff  dist/favicon.svg
-          b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a  dist/icons.svg
-          305dfb4394950d6c6c7f36866cd88b2c7027d609727a6a831611ef9047a5f380  dist/index.html
-          8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d  dist/pyodide/pyodide-lock.json
-          22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972  dist/pyodide/pyodide.asm.mjs
-          e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329  dist/pyodide/pyodide.asm.wasm
-          f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d  dist/pyodide/pyodide.mjs
-          2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28  dist/pyodide/python_stdlib.zip
-          SHA256
-          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
-          jq -n --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" '{sha:$sha,run:$run}' > dist/deployment.json
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build site
+        run: npm run build
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Accessibility gate (axe-core, WCAG A/AA)
+        run: npm run test:a11y
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    permissions:
-      pages: write
-      id-token: write
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+  # Dependabot only. Runs after the gate above, so a bump can only merge itself
+  # if this lab's own tests, build and axe/e2e run went green on the PR.
+  # Majors are deliberately excluded -- the 2026-08-18 batch had to hold back 109
+  # bumps and they were overwhelmingly majors (@noble v2 dropped export subpaths,
+  # TypeScript 7, vitest 4), so those still want a human.
+  dependabot-auto-merge:
+    needs: build
+    if: github.event_name == 'pull_request' && github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write   # required by the deploy dispatch; without it gh workflow run 403s
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@v3
+      # Majors wait for a human. `needs:` above already required the whole gate
+      # to pass, and that gate judges whether a bump works far better than its
+      # version number does -- but a green gate is not consent to a breaking
+      # change, so a semver-major is left open for someone to look at. Minor and
+      # patch still merge themselves.
+      - name: Merge any bump whose gate went green
+        if: steps.meta.outputs.update-type != 'version-update:semver-major'
+        # Retry: a sibling PR merging first moves main underneath us and GitHub
+        # rejects with "Base branch was modified". That is benign, so try again
+        # rather than failing the run over a race.
+        run: |
+          merged=""
+          for attempt in 1 2 3; do
+            if gh pr merge --squash --delete-branch "$PR_URL"; then
+              merged=1
+              break
+            fi
+            echo "merge attempt $attempt failed; base branch may have moved - retrying"
+            sleep 15
+          done
+          if [ -z "$merged" ]; then
+            echo "::warning::gate passed but the merge did not land after 3 attempts;"
+            echo "::warning::leaving this PR open - Dependabot will rebase and retry."
+            exit 0
+          fi
+          # A merge made with GITHUB_TOKEN raises no push event -- GitHub suppresses
+          # them so workflows cannot retrigger themselves -- so deploy would never run
+          # and the site would keep serving the previous build. Ask for it explicitly;
+          # a workflow_dispatch through the API is not suppressed. The dispatched run
+          # is the same gate-then-deploy pipeline, so a bad merge still ships nothing.
+          gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main \
+            || echo "::warning::deploy dispatch failed; run pages.yml by hand"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
