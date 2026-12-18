@@ -370,15 +370,15 @@
                 <div class="complexity-panel" id="complexityPanel">
                     <h3>Differential vs. Brute Force</h3>
                     <p class="muted">
-                        The toy cipher is small enough that brute force is competitive. The win scales:
-                        on real ciphers a differential characteristic can save you tens of bits of search.
+                        Keep data requirements and computation separate. Chosen plaintexts are inputs to
+                        the encryption oracle. Key trials and partial decryptions count computational work.
                     </p>
                     <div class="comparison-scroll" tabindex="0" role="region" aria-label="Differential attack complexity comparison"><table class="comparison-table">
                         <thead>
                             <tr>
                                 <th scope="col">Cipher</th>
                                 <th scope="col">Brute force (key search)</th>
-                                <th scope="col">Differential cost</th>
+                                <th scope="col">Differential data and analysis</th>
                                 <th scope="col">Reference</th>
                             </tr>
                         </thead>
@@ -391,9 +391,9 @@
                             </tr>
                             <tr>
                                 <td>DES (56-bit)</td>
-                                <td class="mono">2⁵⁶ ≈ 7.2 × 10¹⁶</td>
-                                <td class="mono strong">2⁴⁷ ≈ 1.4 × 10¹⁴</td>
-                                <td>Biham &amp; Shamir, CRYPTO ’92</td>
+                                <td>2⁵⁶ possible keys. Exhaustive search tests about 2⁵⁵ keys on average.</td>
+                                <td>About 2⁴⁷ chosen plaintexts supply about 2³⁶ retained ciphertexts. The authors estimate about 2³⁷ time for the analysis phase.</td>
+                                <td><a href="https://doi.org/10.1007/3-540-48071-4_34">Biham &amp; Shamir, CRYPTO ’92</a></td>
                             </tr>
                             <tr>
                                 <td>AES-128</td>
