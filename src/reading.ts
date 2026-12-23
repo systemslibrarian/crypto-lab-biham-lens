@@ -65,9 +65,9 @@ export const READING_DATA = {
       { paper: 'present', why: 'The published four-bit S-box supplies the stronger comparison selected by the toggle.' },
     ],
     challenge: [
-      { paper: 'biham', why: 'The last-round counting method is the attack students implement against the complete toy codebook.' },
-      { paper: 'dependency', why: 'The dependency result is why the game names its conditional teaching distribution instead of asserting uniform-key exact recovery.' },
-      { paper: 'estimator', why: 'The per-key analysis supports checking a unique highest-bias candidate for every sampled game.' },
+      { paper: 'biham', why: 'The counting method for the last round key in this paper is the attack you write here, on the toy cipher.' },
+      { paper: 'dependency', why: 'For a fixed key, the real chance of a difference path can differ from the product of the S-box chances. So the game says which keys it uses instead of promising that the count always works.' },
+      { paper: 'estimator', why: 'Whether a difference path works can depend on the key. In the same way, the game checks the count for every key it draws.' },
     ],
   },
   labels: {

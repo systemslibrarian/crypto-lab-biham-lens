@@ -20,5 +20,32 @@
     { "plaintext": 13, "ciphertext": 28 },
     { "plaintext": 14, "ciphertext": 45 },
     { "plaintext": 15, "ciphertext": 90 }
-  ]
+  ],
+  "round_keys_of_master_key": [152, 128, 0, 9, 152],
+  "independent_game": {
+    "source": "Five round keys drawn independently at random (not a 16-bit master-key schedule), kept because the 0x12 count over all 128 pairs has one top guess equal to K4.",
+    "computed_with": "A separate hand-written Python script (bit-list permutation, S-box from its hex string), not the lab's TypeScript or the kit's oracle.py.",
+    "round_keys": [194, 252, 240, 121, 164],
+    "expected_k4": 164,
+    "top_count": 4,
+    "runner_up_count": 3,
+    "vectors": [
+      { "plaintext": 0, "ciphertext": 228 },
+      { "plaintext": 1, "ciphertext": 13 },
+      { "plaintext": 2, "ciphertext": 34 },
+      { "plaintext": 3, "ciphertext": 205 },
+      { "plaintext": 4, "ciphertext": 23 },
+      { "plaintext": 5, "ciphertext": 213 },
+      { "plaintext": 6, "ciphertext": 240 },
+      { "plaintext": 7, "ciphertext": 197 },
+      { "plaintext": 8, "ciphertext": 234 },
+      { "plaintext": 9, "ciphertext": 73 },
+      { "plaintext": 10, "ciphertext": 69 },
+      { "plaintext": 11, "ciphertext": 8 },
+      { "plaintext": 12, "ciphertext": 127 },
+      { "plaintext": 13, "ciphertext": 189 },
+      { "plaintext": 14, "ciphertext": 247 },
+      { "plaintext": 15, "ciphertext": 186 }
+    ]
+  }
 }

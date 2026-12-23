@@ -63,8 +63,57 @@ test.describe('Python Challenge', () => {
     expect(await runBatch(page)).toBe(10);
     const solution = await readFile(new URL('../python/solutions/differential_recover.py', import.meta.url), 'utf8');
     const wrong = solution.replace('return bytes([leaders[0]])', 'return bytes([leaders[0] ^ 1])');
+    expect(wrong).not.toBe(solution);
     await page.locator('#student-code').fill(wrong);
     expect(await runBatch(page)).toBe(0);
+    // The kit reads a list of numbers as bytes too (python/tests/test_kit.py), so both decide alike.
+    const list = solution.replace('return bytes([leaders[0]])', 'return [leaders[0]]');
+    expect(list).not.toBe(solution);
+    await page.locator('#student-code').fill(list);
+    expect(await runBatch(page)).toBe(10);
+  });
+
+  test('without the S-box step every guess ties, and a 16-bit master-key search finds nothing', async ({ page }) => {
+    await enter(page);
+    const solution = await readFile(new URL('../python/solutions/differential_recover.py', import.meta.url), 'utf8');
+    // The control: the solution with its key idea removed. Without undoing the S-box,
+    // (c1 ^ k) ^ (c2 ^ k) = c1 ^ c2 for every guess k, so all 256 guesses get the same count.
+    const control = solution.replace(
+      '(_invert_byte(pair["c1"] ^ candidate) ^ _invert_byte(pair["c2"] ^ candidate))',
+      '((pair["c1"] ^ candidate) ^ (pair["c2"] ^ candidate))',
+    );
+    expect(control).not.toBe(solution);
+    await page.locator('#student-code').fill(control);
+    await page.locator('#student-run').click();
+    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+    await expect(page.locator('#student-state')).toContainText('No single guess has the highest count');
+    // No differential idea: try all 65,536 master keys of the lab's 16-bit schedule. The game's
+    // five round keys are independent bytes, so no master key matches (chance 2^-24 per game).
+    await page.locator('#student-code').fill([
+      'SB = (0xE, 0x4, 0xD, 0x1, 0x2, 0xF, 0xB, 0x8, 0x3, 0xA, 0x6, 0xC, 0x5, 0x9, 0x0, 0x7)',
+      'PERM = (7, 3, 6, 2, 5, 1, 4, 0)',
+      'S = [(SB[x >> 4] << 4) | SB[x & 15] for x in range(256)]',
+      'SP = [sum(((S[x] >> s) & 1) << d for s, d in enumerate(PERM)) for x in range(256)]',
+      '',
+      'def recover(oracle) -> bytes:',
+      '    rows = oracle.pairs(None)',
+      '    known = [(r["p1"], r["c1"]) for r in rows[:4]] + [(r["p2"], r["c2"]) for r in rows[:4]]',
+      '    p0, c0 = known[0]',
+      '    for mk in range(65536):',
+      '        k0 = mk & 255  # the schedule rotates 16 bits by 4 five times, so K4 = K0',
+      '        k1 = ((mk << 4) | (mk >> 12)) & 255',
+      '        k2 = ((mk << 8) | (mk >> 8)) & 255',
+      '        k3 = ((mk << 12) | (mk >> 4)) & 255',
+      '        if S[k3 ^ SP[k2 ^ SP[k1 ^ SP[k0 ^ p0]]]] ^ k0 != c0:',
+      '            continue',
+      '        if all(S[k3 ^ SP[k2 ^ SP[k1 ^ SP[k0 ^ p]]]] ^ k0 == c for p, c in known):',
+      '            return bytes([k0])',
+      '    raise ValueError("no 16-bit master key matches")',
+      '',
+    ].join('\n'));
+    await page.locator('#student-run').click();
+    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+    await expect(page.locator('#student-state')).toContainText('no 16-bit master key matches');
   });
 
   test('edits retire results, no-op events preserve them, reruns are fresh, and duplicate submissions are ignored', async ({ page }) => {
@@ -94,6 +143,9 @@ test.describe('Python Challenge', () => {
     for (const [source, message] of [
       ['def recover(oracle) -> bytes:\n    return "not bytes"\n', 'must be a byte array'],
       ['def recover(oracle) -> bytes:\n    oracle.pairs(None)\n    oracle.pairs(None)\n    return bytes([0])\n', 'Over budget'],
+      ['def recover(oracle) -> bytes:\n    oracle.info(None)\n    oracle.info(None)\n    return bytes([0])\n', 'at most 1 calls'],
+      ['def recover(oracle) -> bytes:\n    oracle.info()\n    return bytes([0])\n', 'Call info(None)'],
+      ['def recover(oracle) -> bytes:\n    return bytes([1, 2])\n', 'exactly 1 bytes'],
       ["def recover(oracle) -> bytes:\n    raise ValueError('student boom')\n", 'student boom'],
     ] as const) {
       await page.locator('#student-code').fill(source);

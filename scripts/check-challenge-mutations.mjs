@@ -28,6 +28,10 @@ const owners = {
   'page S-box not restored': 'reproduces the independent fixture and restores the page S-box',
   'pairs argument ignored': 'fails closed on invalid or repeated oracle calls',
   'info argument ignored': 'fails closed on invalid or repeated oracle calls',
+  'second info call permitted': 'fails closed on invalid or repeated oracle calls',
+  'round keys follow the 16-bit master-key schedule': 'a search over all 16-bit master keys finds no key for a fresh game',
+  'round keys used in the wrong order': 'uses the five random bytes as independent round keys K0 to K4',
+  'same round keys in every game': 'draws fresh round keys for every game',
 };
 
 const mutations = [
@@ -41,10 +45,14 @@ const mutations = [
   ['ranking target changed', 'attackLastRound(pairs, TARGET_DIFFERENCE);', 'attackLastRound(pairs, TARGET_DIFFERENCE ^ 1);'],
   ['second codebook call permitted', 'budget: 1,', 'budget: 2,'],
   ['two-byte recovery accepted', "readBytes(raw, 'recover(oracle)', { exact: 1 });", "readBytes(raw, 'recover(oracle)', { min: 1, max: 2 });"],
-  ['hidden K4 leaked by info', 'key_distribution: \'uniform 16-bit master keys conditioned on a unique correct highest-bias K4\',', 'hidden_k4: expected,\n            key_distribution: \'uniform 16-bit master keys conditioned on a unique correct highest-bias K4\','],
+  ['hidden K4 leaked by info', 'key_distribution: KEY_DISTRIBUTION,', 'hidden_k4: expected,\n            key_distribution: KEY_DISTRIBUTION,'],
   ['page S-box not restored', 'setSbox(previous);', "void previous;\n    setSbox('weak');"],
   ['pairs argument ignored', "if (argument !== null) throw new TypeError('Call pairs(None).');", "if (typeof argument === 'symbol') throw new TypeError('Call pairs(None).');"],
   ['info argument ignored', "if (argument !== null) throw new TypeError('Call info(None).');", "if (typeof argument === 'symbol') throw new TypeError('Call info(None).');"],
+  ['second info call permitted', 'publicLimit: 1,', 'publicLimit: 2,'],
+  ['round keys follow the 16-bit master-key schedule', 'return { masterKey: Number.NaN, subkeys: Array.from(roundKeys) };', 'const master = (roundKeys[0]! << 8) | roundKeys[1]!;\n  return { masterKey: master, subkeys: [0, 4, 8, 12, 16].map((shift) => ((master << shift) | (master >>> (16 - shift))) & 0xff) };'],
+  ['round keys used in the wrong order', 'return { masterKey: Number.NaN, subkeys: Array.from(roundKeys) };', 'return { masterKey: Number.NaN, subkeys: Array.from(roundKeys).reverse() };'],
+  ['same round keys in every game', 'randomBytes: (length) => crypto.getRandomValues(new Uint8Array(length)),', 'randomBytes: (length) => Uint8Array.from([194, 252, 240, 121, 164].slice(0, length)),'],
 ];
 
 function run(command, args) {

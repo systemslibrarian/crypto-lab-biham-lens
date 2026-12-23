@@ -32,11 +32,15 @@ The interactive browser demo lets you collect ciphertext pairs from a toy 4-roun
 5. **S-box Analysis** — enumerate the DDT and compare the toy and PRESENT substitutions.
 6. **Historical Impact** — place the public attack and DES design history in sequence.
 7. **Why Serpent Survived** — compare design margins without turning them into immunity claims.
-8. **Challenge** — implement `recover(oracle) -> bytes` in Python and measure exact one-byte K4 recovery under the declared conditional teaching distribution.
+8. **Challenge** — write `recover(oracle) -> bytes` in Python: a differential attack that finds the toy cipher's last round key K4, measured over many fresh games.
 
-## Python Challenge kit
+## Challenge: find K4 with a differential attack
 
-Download `biham-lens-python-kit.zip` from the Challenge panel, or use [`python/`](./python/). The dependency-free kit mirrors the browser oracle and contains a starter, worked recovery, shared 16-block fixture, five tests, and a native experiment runner. Each trial samples a fresh master key uniformly from the public subset where the correct K4 is the unique highest-bias candidate over all 128 distinct chosen pairs. That condition is part of the experiment, not a generic uniform-key success claim.
+The last tab is a Python Challenge. Your program `recover(oracle) -> bytes` gets the toy cipher's complete codebook as 128 chosen pairs: `oracle.pairs(None)` returns 128 dicts with the integers `p1`, `p2` (plaintexts with `p1 XOR p2 = 1`), `c1` and `c2` (their ciphertexts). `oracle.info(None)` returns the input difference 0x01, the target difference 0x12, the pair count and a sentence on how the keys are chosen. Each method may be called once. The program returns exactly one byte; it wins the game if that byte is the last round key K4.
+
+Each game draws five independent random round keys K0 to K4 (`crypto.getRandomValues` on the page, `secrets` in the kit). The Differential Trace and Live Attack tabs derive all five from one 16-bit master key, and a program could try all 65,536 master keys without any differential idea; with independent bytes there are 2^40 keys. The game keeps a key only if counting the difference 0x12 after undoing the last key XOR and S-box gives one top guess and that guess is K4. This condition does not depend on K4, so a byte chosen without looking at the pairs wins exactly 1 game in 256. The worked solution wins every game; the same program without the S-box step gives every guess the same count and stops with an error.
+
+Download `biham-lens-python-kit.zip` from the Challenge panel, or use [`python/`](./python/). The kit needs only the Python standard library. It has the starter, the worked solution, `run_game.py` (fresh games, wins and the Wilson interval), `oracle.py` (the same game and rules as the page), a fixture made with a separate script, and its own tests.
 
 ### FEAL-4 extension
 
@@ -89,7 +93,7 @@ npm run dev
 
 ## Build & Verify
 
-Verified on this revision: **49 unit tests passed, 0 failed, 0 skipped** (`node --import tsx --test`); **5 Python-kit tests passed**; **53 browser tests passed, 0 failed, 0 skipped, 0 flaky**, with `--retries=0`. The build also passes both publishing-command tests. The act-6 negative-claim test records Worker seconds as an annotation, not a performance gate.
+Verified on this revision: **53 unit tests passed, 0 failed, 0 skipped** (`node --import tsx --test`); **15 Python-kit tests passed** (`npm test` runs both); **56 browser tests passed, 0 failed, 0 skipped, 0 flaky**, with `--retries=0`. The build also passes both publishing-command tests. The act-6 negative-claim test records Worker seconds as an annotation, not a performance gate.
 
 ```bash
 npm ci

@@ -11,36 +11,37 @@ export const PYTHON_DIFFERENTIAL_RECOVERY = solution;
 
 const exercise: StudentExercise<Uint8Array> = {
   id: 'spn-k4-recovery',
-  label: 'Complete-codebook K4 recovery',
-  description: 'Recover the fresh toy cipher’s exact one-byte final mixing subkey from its complete chosen-pair codebook.',
+  label: 'Find K4 from all 128 chosen pairs',
+  description: 'Return the last round key K4 (one byte) of a fresh toy cipher. You get all 128 plaintext pairs with difference 0x01 and their ciphertexts.',
   inputHint:
-    'Every trial samples a fresh 16-bit master key uniformly from the public teaching subset where the stated differential has one unique, correct highest-bias K4 candidate over all 128 distinct pairs.',
+    'Each game draws five new random round keys K0 to K4. It keeps them only if counting the difference 0x12 over all 128 pairs gives one top guess and that guess is K4.',
   apiHint:
-    'def recover(oracle) returns exactly one raw byte. info(None) returns the two public differences, pair count and distribution. pairs(None) may be called once and returns records with p1, p2, c1 and c2 integers.',
+    'def recover(oracle) returns exactly one byte, for example bytes([k4]). Call info(None) once and pairs(None) once.',
   metric: {
     kind: 'recovery',
     explanation:
-      'Recovery success is the fraction of fresh conditional-distribution trials whose returned byte exactly equals K4. The Wilson interval describes sampling variation; a uniformly random byte succeeds with probability 2⁻⁸.',
+      'Success rate: the share of games in which your byte is K4. The Wilson interval shows how far this rate can move by chance with this number of games. A byte chosen without looking at the pairs is right in 1 game out of 256.',
   },
   card: withReading('challenge', {
-    construction: 'Four-round eight-bit toy SPN with the lab’s weak S-box and rotating 16-bit key schedule',
-    game: 'Partially invert the final S-box under every K4 guess and return the unique highest-bias byte.',
-    budget: 'One public info call and one complete-codebook pairs call containing 128 distinct unordered chosen pairs.',
-    predict: 'The worked program recovers every key sampled from the declared teaching subset; a random byte wins one time in 256 on average.',
+    construction:
+      'The lab’s toy cipher: 8-bit blocks, four rounds with the weak S-box, then a last key XOR with K4. In the Differential Trace and Live Attack tabs, one 16-bit master key gives all five round keys, so a program could simply try all 65,536 master keys. Here the five round keys are independent random bytes (2⁴⁰ keys), far too many to try one by one.',
+    game: 'For each of the 256 guesses of K4, undo the key XOR and the S-box on both ciphertexts of every pair. Count the pairs whose two results differ by 0x12. Return the guess with the highest count.',
+    budget: 'info(None) once and pairs(None) once. pairs returns all 128 pairs, so every one-byte plaintext appears exactly once.',
+    predict: 'Before you run: how many of 10 games will the worked program win? How often would a byte chosen without looking at the pairs win?',
   }),
   starter: 'async function attack(_oracle) { return new Uint8Array([0]); }',
   python: {
     starter,
     apiHint:
-      'def recover(oracle) -> bytes returns exactly one byte. info(None) returns input_difference, target_difference, pair_count and key_distribution. pairs(None) returns all 128 records and may be called once.',
+      'def recover(oracle) -> bytes: return exactly one byte, for example bytes([k4]). oracle.info(None) returns a dict with input_difference (1), target_difference (18, that is 0x12), pair_count (128) and key_distribution. oracle.pairs(None) returns a list of 128 dicts with the integers p1, p2, c1 and c2. Call each method once.',
   },
   worked: {
     source: 'async function attack(_oracle) { return new Uint8Array([0]); }',
     pythonSource: solution,
-    title: 'Count the target after partially inverting each K4 guess',
-    prediction: 'Exact recovery under the explicitly conditioned teaching distribution.',
+    title: 'Count the difference 0x12 for every guess of K4',
+    prediction: 'The worked program wins every game (10 of 10).',
     explanation:
-      'For each possible byte, undo the final key XOR and S-box on both ciphertexts, then count how often their difference matches the public target. The game samples only keys for which the correct byte is the unique leader over the complete codebook. That condition makes this classroom experiment exact; it is not a generic success-rate claim for uniformly sampled keys.',
+      'The last round ends with c = S(x) XOR K4. With the right guess, undoing the XOR and the S-box gives back x, the value just before the last S-box. In some pairs, the two x values differ by 0x12, because the S-box passes some differences on more often than others. With a wrong guess, 0x12 appears only by chance. The game keeps only keys for which the right K4 has the one highest count, so the worked program wins every game. With other keys, the top guess can be wrong or shared. The S-box Analysis tab shows a stronger S-box (from PRESENT) whose largest DDT entry is 4 instead of 8, so each step of such a path happens less often.',
   },
   createGame: () => createRecoverChallenge(),
 };
@@ -54,26 +55,26 @@ export function mountBihamChallenge(panel: HTMLElement): void {
     level: 'Advanced',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
-    goal: 'Write a differential attack in Python and measure exact recovery of the toy cipher’s final mixing subkey.',
+    goal: 'Write a differential attack in Python that finds K4, the last round key of the toy cipher.',
     intro:
-      'A chosen difference creates a small but repeatable bias before the last round. Your program receives the complete toy codebook, tries every final-byte candidate, and returns the one that makes the target difference appear most often. Repeating the game with fresh eligible keys shows the last-round counting mechanism while keeping its teaching assumptions visible.',
+      'In each game, you get all 256 one-byte plaintexts as 128 pairs that differ by 0x01, with their ciphertexts. Your program tries all 256 guesses of K4. For each guess, it undoes the last key XOR and the last S-box on both ciphertexts and counts the pairs whose two results differ by 0x12. In this game, the right K4 always has the highest count. Play many fresh games to measure how often your program is right.',
     rules:
-      'Every trial samples a fresh 16-bit master key uniformly from the public conditional teaching distribution. The toy weak S-box and complete set of 128 distinct pairs are fixed; only an exact one-byte K4 match wins. Invalid calls, a wrong return type, an exception or a timeout fail closed. This result applies only to the declared toy distribution and does not establish a generic differential-attack success rate.',
+      'Each game draws five new random round keys with the browser’s secure random generator. It keeps them only if the count of 0x12 has one top guess and that guess is K4. Otherwise it draws again. You win a game only if you return exactly one byte and it is K4. A second call to a method, a wrong argument, a wrong return type, an exception or a timeout ends the game as an error, never as a win. The result is about this toy cipher and these keys only.',
     runtimeHint:
-      'Every trial receives a fresh Python namespace and game. Python runs in an isolated worker with an external deadline; a timeout terminates it and a later Run starts clean.',
+      'Every game starts with a fresh copy of your program. Python runs in a separate worker with a time limit. After a timeout, the next run starts clean.',
     traceHint:
-      'The transcript contains only the public model and codebook. It never exports the sampled master key or hidden K4.',
+      'The game record shows only what your program received: the info and the 128 pairs. It never shows the round keys.',
     languages: ['python'],
     classroom: {
       title: 'A classroom experiment',
       steps: [
-        'Read the public input and target differences.',
-        'Partially invert both ciphertexts under each one-byte K4 guess.',
-        'Count target matches and require one unique leader.',
-        'Compare exact recoveries with the one-in-256 random-byte baseline.',
+        'Read input_difference and target_difference from info(None).',
+        'For each of the 256 guesses of K4, undo the key XOR and the S-box on c1 and c2.',
+        'Count the pairs whose two results differ by target_difference. Keep the guess with the highest count.',
+        'Run 10 games. Compare your success rate with 1 in 256, the rate of a byte chosen without the pairs.',
       ],
       handIn:
-        'Submit your Python program, prediction, completed run identifier, successes and Wilson interval, plus one sentence explaining the conditional key distribution.',
+        'Your Python program, your prediction, the number of wins with its Wilson interval, and one sentence on why the game keeps only keys whose top guess is K4.',
     },
     defaultTrials: 10,
     maxTrials: 100,

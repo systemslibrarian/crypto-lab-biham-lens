@@ -1748,3 +1748,6 @@ h4 {
   #challenge { padding: 1rem .5rem; }
   .lecture-reading { width: calc(100% - 1rem); padding: 1rem .75rem; }
 }
+
+/* Student Challenge: keep ->, <= and == as separate signs that a beginner can type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }

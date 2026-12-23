@@ -1,95 +1,119 @@
 {
-  "recordedAt": "2026-12-13T07:41:56.874Z",
+  "recordedAt": "2026-12-23T11:53:50.081Z",
   "baselinePassed": true,
-  "baselineArtifactSha256": "2922717d3501cd7ddbd3970e299aafc8e36dc2cbbafda08a8966274a4e42d88f",
-  "sourceSha256": "c95da79167cec19936efc6fb8559b584e69a014a95be976801189c8fa8df59fd",
+  "baselineArtifactSha256": "24f9e91cfcbc6bf889bf75e89a510914b9b1db475429cf7620919896ad5c6c43",
+  "sourceSha256": "ed62590137e5d9c62fab8681647fefa128cbdfadada2d341312b4d20eab7c262",
   "mutations": [
     {
       "name": "wrong K4 accepted",
       "owner": "rejects a wrong byte and malformed recovery results",
-      "mutantArtifactSha256": "7166066587d8e730acc262184ba29a39caa972c26ec298782debd4530f5f41c9",
+      "mutantArtifactSha256": "30b0d11356dfe8f9bf1ab1ec796b4bdca85fdb38a070ecaee4c9faf99b4607fa",
       "killed": true
     },
     {
       "name": "every one-byte result accepted",
       "owner": "rejects a wrong byte and malformed recovery results",
-      "mutantArtifactSha256": "d00bc9daae73b15a9dad884efa3225c0e77dba99a9bc056a75467075b5db9874",
+      "mutantArtifactSha256": "eda1694909f8c5620e18d4e97574646bc0ffc6c00738ff41eeea615e8bf6728d",
       "killed": true
     },
     {
       "name": "wrong unique leader enters the teaching distribution",
       "owner": "rejects ineligible keys until it samples from the declared distribution",
-      "mutantArtifactSha256": "cff7bcd827977cc7d87bf8c322a46b759f98e22370fb04b57abc5b6823e21027",
+      "mutantArtifactSha256": "207b5705102cf14c2acd1d61d660494b5efdf06e881e341f7e6996de3a0a979c",
       "killed": true
     },
     {
       "name": "tie containing K4 enters the teaching distribution",
       "owner": "rejects ineligible keys until it samples from the declared distribution",
-      "mutantArtifactSha256": "9f84f880443ccb1ea7a578aff7b4da9a7859930f718fc1543128d0e2c8566462",
+      "mutantArtifactSha256": "c8985c1ae583cc3d1fde5f522efa521be857e82c72f0381e0fc14424733a38f9",
       "killed": true
     },
     {
       "name": "conditioning removed",
       "owner": "rejects ineligible keys until it samples from the declared distribution",
-      "mutantArtifactSha256": "903b835a200ed5b08db889fd9d5f6127b7513eb4418526ae750c5c51cbcfa67f",
+      "mutantArtifactSha256": "73fcd8b95b0821877e657b0d65b831bd8aeb782e0f54bff9fd4a05bb5864efc5",
       "killed": true
     },
     {
       "name": "chosen difference changed",
       "owner": "returns all 128 distinct chosen pairs and the public conditional model",
-      "mutantArtifactSha256": "13469033598566dd22b153af5bd98293e0229273dd84894f7523ec5749f2f1b0",
+      "mutantArtifactSha256": "864116f503ac2533c93e1ac3e01a8e3a239265c67dbbd53eb663729e2d42ccfe",
       "killed": true
     },
     {
       "name": "last chosen pair omitted",
       "owner": "returns all 128 distinct chosen pairs and the public conditional model",
-      "mutantArtifactSha256": "1b7975e2767f02a6bb0e58748274e1a0997cb9980fc8ac5d3f77e9f72056e2da",
+      "mutantArtifactSha256": "536eb49d6e9a41cbc811e66c4b52f481d6529a192fb93d77381cecdd65d18ce4",
       "killed": true
     },
     {
       "name": "ranking target changed",
       "owner": "rejects ineligible keys until it samples from the declared distribution",
-      "mutantArtifactSha256": "92c12c8a3ccb0241637fa036e2ad2d760122be3391a629ad0a84587222d2a2bc",
+      "mutantArtifactSha256": "3732c97aadebe1b768074fc708218cd39e05b7c406541440c37a30d371acd2b0",
       "killed": true
     },
     {
       "name": "second codebook call permitted",
       "owner": "fails closed on invalid or repeated oracle calls",
-      "mutantArtifactSha256": "d6d6bc8de0c8feef47bdcd2b84af431c0ef71026ad226dedab9c9790f948fbab",
+      "mutantArtifactSha256": "bc28ee2f42c086cb75c4ba50bf80f6e7ba1abf9ea274c0527cf42a37883ca82d",
       "killed": true
     },
     {
       "name": "two-byte recovery accepted",
       "owner": "rejects a wrong byte and malformed recovery results",
-      "mutantArtifactSha256": "c9656d27105b50a5500151c2ddf90a69cb62275fba9fc2353fe8ba5a38344774",
+      "mutantArtifactSha256": "2e2570a008a7988d60a171d156c0528caf156f3c7107927f1aee1b46894fc1a8",
       "killed": true
     },
     {
       "name": "hidden K4 leaked by info",
       "owner": "returns all 128 distinct chosen pairs and the public conditional model",
-      "mutantArtifactSha256": "11b9ce1f562482b5662762681f9470f428bf4c9d6af9a97fe3e0bca9b42e3502",
+      "mutantArtifactSha256": "e9c8c75b4b83affbecf7cbbfbb53933283228e4376191a3b24862be269a30be4",
       "killed": true
     },
     {
       "name": "page S-box not restored",
       "owner": "reproduces the independent fixture and restores the page S-box",
-      "mutantArtifactSha256": "94820f156cc4920e68b85b9f3bbac858a4927ce7a22cba774c54745a7fca0628",
+      "mutantArtifactSha256": "b56be3d29749060e64435981b94ccd62ce6062199cfa83d8df5902c4e62ba862",
       "killed": true
     },
     {
       "name": "pairs argument ignored",
       "owner": "fails closed on invalid or repeated oracle calls",
-      "mutantArtifactSha256": "f28bea8eeec3a681a7e5571d0d31d19d7a71cf542ac6adde9ed80e2488b0cba3",
+      "mutantArtifactSha256": "a39efd18ac45063eb15494a2fa635eb2a147399f4756e8ed2e7baf707f12f224",
       "killed": true
     },
     {
       "name": "info argument ignored",
       "owner": "fails closed on invalid or repeated oracle calls",
-      "mutantArtifactSha256": "83bb11092a38cd736ef68a4923fe2684b4c1c3153fb4d979409786ef4af3612e",
+      "mutantArtifactSha256": "34801a4a9e5b8fe3259b5333082b2e4a53ee2b9666fb2361563b05caf6f37266",
+      "killed": true
+    },
+    {
+      "name": "second info call permitted",
+      "owner": "fails closed on invalid or repeated oracle calls",
+      "mutantArtifactSha256": "897a29875be3d09d469869e68c434adfbd6d2d5e1749551bb31ce2c9c20d0ed4",
+      "killed": true
+    },
+    {
+      "name": "round keys follow the 16-bit master-key schedule",
+      "owner": "a search over all 16-bit master keys finds no key for a fresh game",
+      "mutantArtifactSha256": "682518b1ef6ac95fd2ad41725c0fb9a01a500971e7813fb376c0369f01e9b450",
+      "killed": true
+    },
+    {
+      "name": "round keys used in the wrong order",
+      "owner": "uses the five random bytes as independent round keys K0 to K4",
+      "mutantArtifactSha256": "f0bd7ab9fa85c1f840b988d9598ae5137f82f37de2285bef5deea1c142b47d89",
+      "killed": true
+    },
+    {
+      "name": "same round keys in every game",
+      "owner": "draws fresh round keys for every game",
+      "mutantArtifactSha256": "7535be690cae15988c241762f5dacecdb2c6908102cfb70b4c9664866acd51a8",
       "killed": true
     }
   ],
   "restored": true,
-  "restoredArtifactSha256": "2922717d3501cd7ddbd3970e299aafc8e36dc2cbbafda08a8966274a4e42d88f",
+  "restoredArtifactSha256": "24f9e91cfcbc6bf889bf75e89a510914b9b1db475429cf7620919896ad5c6c43",
   "allKilled": true
 }

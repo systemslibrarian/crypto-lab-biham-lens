@@ -7,11 +7,15 @@ import {
 
 import { attackLastRound } from '../crypto/attack';
 import { getActiveSboxName, setSbox } from '../crypto/sbox';
-import { encrypt, generateKey, type SPNKey } from '../crypto/spn';
+import { encrypt, type SPNKey } from '../crypto/spn';
 
 export const INPUT_DIFFERENCE = 0x01;
 export const TARGET_DIFFERENCE = 0x12;
 export const PAIR_COUNT = 128;
+/** K0, K1, K2, K3 and K4: one random byte each, drawn independently. */
+export const ROUND_KEY_COUNT = 5;
+export const KEY_DISTRIBUTION =
+  'five independent random round-key bytes K0 to K4, kept only if the 0x12 count over all 128 pairs has one top guess and it is K4';
 
 export interface RecoverPlatform {
   randomBytes(length: number): Uint8Array;
@@ -62,11 +66,21 @@ export function uniqueCorrectWinner(key: SPNKey, pairs: readonly PublicPair[]): 
   return leaders.length === 1 && leaders[0]?.candidateKey === key.subkeys[4];
 }
 
+/**
+ * The lab's exhibits derive all five round keys from a 16-bit master key. A
+ * program could try all 65,536 master keys against the codebook in well under
+ * a second, without any differential idea. The game therefore draws the five
+ * round keys independently (2^40 keys); encrypt() uses only `subkeys`.
+ */
+export function independentKey(roundKeys: Uint8Array): SPNKey {
+  if (roundKeys.length !== ROUND_KEY_COUNT) throw new Error(`Expected ${ROUND_KEY_COUNT} round keys.`);
+  return { masterKey: Number.NaN, subkeys: Array.from(roundKeys) };
+}
+
 function sampleTeachingKey(platform: RecoverPlatform): { key: SPNKey; pairs: PublicPair[] } {
   return withWeakSbox(() => {
     for (let attempt = 0; attempt < 65_536; attempt += 1) {
-      const bytes = fresh(platform, 2);
-      const key = generateKey((bytes[0]! << 8) | bytes[1]!);
+      const key = independentKey(fresh(platform, ROUND_KEY_COUNT));
       const pairs = completeCodebook(key);
       if (uniqueCorrectWinner(key, pairs)) return { key, pairs };
     }
@@ -75,9 +89,10 @@ function sampleTeachingKey(platform: RecoverPlatform): { key: SPNKey; pairs: Pub
 }
 
 /**
- * Differential last-mixing-key recovery on the lab's authoritative toy SPN.
- * The conditional key distribution is deliberate and public: it makes the
- * known complete-codebook attack exact without misreporting a generic rate.
+ * Differential recovery of the last round key K4 on the lab's toy SPN.
+ * The game keeps only keys whose 0x12 count has one top guess equal to K4.
+ * This condition depends on K0 to K3 only, so K4 stays uniform: an answer
+ * that ignores the pairs wins with probability exactly 1/256.
  */
 export function createRecoverChallenge(platform: RecoverPlatform = webPlatform): StudentGame<Uint8Array> {
   const { key, pairs } = sampleTeachingKey(platform);
@@ -95,7 +110,7 @@ export function createRecoverChallenge(platform: RecoverPlatform = webPlatform):
             input_difference: INPUT_DIFFERENCE,
             target_difference: TARGET_DIFFERENCE,
             pair_count: PAIR_COUNT,
-            key_distribution: 'uniform 16-bit master keys conditioned on a unique correct highest-bias K4',
+            key_distribution: KEY_DISTRIBUTION,
           };
         },
       },
@@ -114,10 +129,10 @@ export function createRecoverChallenge(platform: RecoverPlatform = webPlatform):
       const won = candidate[0] === expected;
       return {
         won,
-        title: won ? 'Final mixing subkey recovered' : 'Candidate subkey rejected',
+        title: won ? 'K4 recovered' : 'Wrong K4',
         detail: won
-          ? 'The returned byte exactly matches K4 for this sampled teaching-distribution key.'
-          : 'The returned byte does not match the hidden final mixing subkey.',
+          ? 'Your byte is the last round key K4 of this game.'
+          : 'Your byte is not the last round key K4 of this game.',
         record: {
           pairs: PAIR_COUNT,
           input_difference: INPUT_DIFFERENCE,
