@@ -1720,7 +1720,9 @@ h4 {
 }
 #differentialMode:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; }
 
-.challenge-callout {
+/* body: outranks the rule that the Challenge workspace loads later. */
+body .challenge-callout {
+  padding: 0;
   margin: 0;
   border: 1px solid var(--accent-tertiary);
   border-radius: 8px;
