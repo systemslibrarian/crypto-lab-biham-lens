@@ -24,6 +24,30 @@
     "note": "Exhibit 2 — live attack: The constraint-aware verifier and per-key distributions motivate keeping the public model separate from an exact keyed trail. Challenge: Whether a difference path works can depend on the key. In the same way, the game checks the count for every key it draws."
   },
   {
+    "label": "Exhibit 1 — differential trace, Exhibit 2 — live attack",
+    "citation": "Howard M. Heys, “A Tutorial on Linear and Differential Cryptanalysis,” Cryptologia, 26(3), 2002, pp. 189–221.",
+    "doi": "10.1080/0161-110291890885",
+    "catalogId": "CL18475",
+    "checkedUtc": "2026-12-23",
+    "note": "Exhibit 1 — differential trace: A detailed tutorial that works through differential cryptanalysis on a basic substitution-permutation network, the same kind of small cipher this trace follows. Exhibit 2 — live attack: It applies the attack to that cipher and presents experimental data, so you can set its results beside the pairs and key rankings you collect here."
+  },
+  {
+    "label": "Exhibit 2 — live attack",
+    "citation": "Eli Biham and Adi Shamir, “Differential Cryptanalysis of the Full 16-Round DES,” in Differential Cryptanalysis of the Data Encryption Standard, Springer, 1993, pp. 79–88.",
+    "doi": "10.1007/978-1-4613-9314-6_5",
+    "catalogId": "CL14673",
+    "checkedUtc": "2026-12-23",
+    "note": "Exhibit 2 — live attack: Biham and Shamir extend differential cryptanalysis to all 16 rounds of DES, the attack behind the DES row of the table that weighs chosen plaintexts and analysis time against key search (the table links the CRYPTO ’92 paper; this is the chapter of their 1993 book)."
+  },
+  {
+    "label": "Exhibit 3 — FEAL-4",
+    "citation": "Eli Biham and Adi Shamir, “Differential Cryptanalysis of Feal and N-Hash,” Advances in Cryptology — EUROCRYPT ’91, Springer, 1991, pp. 1–16.",
+    "doi": "10.1007/3-540-46416-6_1",
+    "catalogId": "CL19771",
+    "checkedUtc": "2026-12-23",
+    "note": "Exhibit 3 — FEAL-4: Biham and Shamir apply differential cryptanalysis to FEAL, the published cipher this panel attacks with chosen differences, and to the N-Hash hash function."
+  },
+  {
     "label": "Exhibit 3 — FEAL-4",
     "citation": "Sean Murphy, “The cryptanalysis of FEAL-4 with 20 chosen plaintexts,” Journal of Cryptology, 2(3), 1990, pp. 145–154.",
     "doi": "10.1007/bf00190801",

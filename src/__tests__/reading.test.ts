@@ -8,6 +8,9 @@ const expected = [
   '10.1007/3-540-38424-3_1',
   '10.46586/tosc.v2017.i2.203-227',
   '10.46586/tosc.v2025.i3.475-515',
+  '10.1080/0161-110291890885',
+  '10.1007/978-1-4613-9314-6_5',
+  '10.1007/3-540-46416-6_1',
   '10.1007/bf00190801',
   '10.1007/978-3-540-74735-2_31',
 ];
@@ -34,7 +37,7 @@ function generatedBlock(file: string): string {
 }
 
 describe('Further reading data', () => {
-  it('pins the five verified DOIs and renders matching visible links', () => {
+  it('pins the eight verified DOIs and renders matching visible links', () => {
     assert.deepEqual(READING_LIST.map((paper) => paper.doi), expected);
     const markup = generatedBlock('index.html');
     const readme = generatedBlock('README.md');

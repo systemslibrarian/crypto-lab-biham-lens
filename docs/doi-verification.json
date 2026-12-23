@@ -1,6 +1,6 @@
 {
   "checkedUtc": "2026-12-13",
-  "scope": "One bibliographic record per DOI in src/reading.json. The DOI metadata was verified with Crossref on 13 December 2026, as src/reading.ts recorded before the list moved to src/reading.json. No DOI was checked again for this file.",
+  "scope": "One bibliographic record per DOI in src/reading.json. The records whose metadataSource is Crossref were verified with Crossref on 13 December 2026, as src/reading.ts recorded before the list moved to src/reading.json, and were not checked again for this file. The records whose metadataSource is an OpenAlex URL were checked against OpenAlex on 23 December 2026 (title, year and first author). OpenAlex dates the EUROCRYPT ’91 paper 2007, the year Springer put it online; its year here is the year of the printed proceedings, as in the Master Catalog.",
   "records": [
     {
       "doi": "10.1007/3-540-38424-3_1",
@@ -53,6 +53,51 @@
       "citation": "Thomas Peyrin, Quan Quan Tan, Hongyi Zhang and Chunning Zhou, “Trail-Estimator: An Automated Verifier for Differential Trails in Block Ciphers,” IACR Transactions on Symmetric Cryptology, 2025(3), 2025, pp. 475–515.",
       "metadataSource": "Crossref",
       "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1080/0161-110291890885",
+      "title": "A Tutorial on Linear and Differential Cryptanalysis",
+      "authors": [
+        "Howard M. Heys"
+      ],
+      "year": 2002,
+      "venue": "Cryptologia",
+      "volumeIssue": "26(3)",
+      "pages": "189–221",
+      "catalogId": "CL18475",
+      "citation": "Howard M. Heys, “A Tutorial on Linear and Differential Cryptanalysis,” Cryptologia, 26(3), 2002, pp. 189–221.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1080/0161-110291890885",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/978-1-4613-9314-6_5",
+      "title": "Differential Cryptanalysis of the Full 16-Round DES",
+      "authors": [
+        "Eli Biham",
+        "Adi Shamir"
+      ],
+      "year": 1993,
+      "venue": "Differential Cryptanalysis of the Data Encryption Standard",
+      "pages": "79–88",
+      "catalogId": "CL14673",
+      "citation": "Eli Biham and Adi Shamir, “Differential Cryptanalysis of the Full 16-Round DES,” in Differential Cryptanalysis of the Data Encryption Standard, Springer, 1993, pp. 79–88.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-1-4613-9314-6_5",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/3-540-46416-6_1",
+      "title": "Differential Cryptanalysis of Feal and N-Hash",
+      "authors": [
+        "Eli Biham",
+        "Adi Shamir"
+      ],
+      "year": 1991,
+      "venue": "Advances in Cryptology — EUROCRYPT ’91",
+      "pages": "1–16",
+      "catalogId": "CL19771",
+      "citation": "Eli Biham and Adi Shamir, “Differential Cryptanalysis of Feal and N-Hash,” Advances in Cryptology — EUROCRYPT ’91, Springer, 1991, pp. 1–16.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-46416-6_1",
+      "checkedUtc": "2026-12-23"
     },
     {
       "doi": "10.1007/bf00190801",
