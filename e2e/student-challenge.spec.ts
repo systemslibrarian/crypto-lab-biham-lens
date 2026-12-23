@@ -35,7 +35,8 @@ test.describe('Python Challenge', () => {
     await expect(page.locator('html')).toHaveAttribute('data-app-ready', 'true');
     await expect(page.locator('.cl-hero + .challenge-callout a')).toHaveText('🎯 Challenge — write your own attack in Python and measure it →');
     await expect(page.locator('[role="tablist"] [role="tab"]')).toHaveCount(8);
-    await expect(page.locator('[role="tablist"] [role="tab"]').last()).toHaveText('Challenge');
+    await expect(page.locator('[role="tablist"] [role="tab"]').last()).toHaveText('08 Challenge');
+    await expect(page.locator('[role="tablist"] [role="tab"]').last()).toHaveAccessibleName('Challenge');
     await expect(page.locator('main .tab-content').last()).toHaveId('challenge');
     expect(pythonRequests).toEqual([]);
     for (const anchor of ['student-adversary', 'attack-challenge', 'challenge']) {
@@ -203,7 +204,7 @@ test.describe('Python Challenge', () => {
       await enter(page);
       await loadWorked(page);
       await runBatch(page, 10);
-      await expect(page.locator('#lecture-reading')).toBeVisible();
+      await expect(page.locator('#further-reading')).toBeVisible();
       await scan(page, `Challenge complete and Further reading visible at ${viewport.width}px`);
     });
   }

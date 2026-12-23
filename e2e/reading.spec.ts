@@ -9,16 +9,20 @@ const expected = [
 ] as const;
 
 async function verifyReading(page: Page): Promise<void> {
-  const section = page.locator('#lecture-reading');
+  const section = page.locator('#further-reading');
   await expect(section).toBeVisible();
   await expect(section.getByRole('heading', { name: 'Further reading' })).toBeVisible();
-  await expect(page.locator('main #lecture-reading')).toHaveCount(0);
+  await expect(page.locator('main #further-reading')).toHaveCount(0);
   const links = section.locator('a');
   await expect(links).toHaveCount(expected.length);
   for (let index = 0; index < expected.length; index += 1) {
     await expect(links.nth(index)).toHaveText(expected[index]![0]);
     await expect(links.nth(index)).toHaveAttribute('href', expected[index]![1]);
   }
+  // The page ends with Further reading, Related demos and the verse, in this order.
+  await expect(page.locator('main ~ *')).toHaveCount(3);
+  await expect(page.locator('main + #further-reading + nav.related-demos + footer.scripture-footer')).toBeVisible();
+  await expect(page.locator('.related-demos a')).toHaveText(['Iron Serpent', 'Padding Oracle', 'Collision Vault', 'Vigenère Break', 'Enigma Forge']);
 }
 
 test('Further reading is visible outside main in pinned order on initial load and with Challenge selected', async ({ page }) => {

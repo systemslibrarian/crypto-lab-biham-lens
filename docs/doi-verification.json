@@ -1,0 +1,94 @@
+{
+  "checkedUtc": "2026-12-13",
+  "scope": "One bibliographic record per DOI in src/reading.json. The DOI metadata was verified with Crossref on 13 December 2026, as src/reading.ts recorded before the list moved to src/reading.json. No DOI was checked again for this file.",
+  "records": [
+    {
+      "doi": "10.1007/3-540-38424-3_1",
+      "title": "Differential Cryptanalysis of DES-like Cryptosystems",
+      "authors": [
+        "Eli Biham",
+        "Adi Shamir"
+      ],
+      "year": 1991,
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "2–21",
+      "catalogId": "CL13906",
+      "citation": "Eli Biham and Adi Shamir, “Differential Cryptanalysis of DES-like Cryptosystems,” Lecture Notes in Computer Science, 1991, pp. 2–21.",
+      "metadataSource": "Crossref",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.46586/tosc.v2017.i2.203-227",
+      "title": "Refined Probability of Differential Characteristics Including Dependency Between Multiple Rounds",
+      "authors": [
+        "Anne Canteaut",
+        "Eran Lambooij",
+        "Samuel Neves",
+        "Shahram Rasoolzadeh",
+        "Yu Sasaki",
+        "Marc Stevens"
+      ],
+      "year": 2017,
+      "venue": "IACR Transactions on Symmetric Cryptology",
+      "pages": "203–227",
+      "catalogId": "CL2229",
+      "citation": "Anne Canteaut, Eran Lambooij, Samuel Neves, Shahram Rasoolzadeh, Yu Sasaki and Marc Stevens, “Refined Probability of Differential Characteristics Including Dependency Between Multiple Rounds,” IACR Transactions on Symmetric Cryptology, 2017, pp. 203–227.",
+      "metadataSource": "Crossref",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.46586/tosc.v2025.i3.475-515",
+      "title": "Trail-Estimator: An Automated Verifier for Differential Trails in Block Ciphers",
+      "authors": [
+        "Thomas Peyrin",
+        "Quan Quan Tan",
+        "Hongyi Zhang",
+        "Chunning Zhou"
+      ],
+      "year": 2025,
+      "venue": "IACR Transactions on Symmetric Cryptology",
+      "volumeIssue": "2025(3)",
+      "pages": "475–515",
+      "catalogId": "CL1431",
+      "citation": "Thomas Peyrin, Quan Quan Tan, Hongyi Zhang and Chunning Zhou, “Trail-Estimator: An Automated Verifier for Differential Trails in Block Ciphers,” IACR Transactions on Symmetric Cryptology, 2025(3), 2025, pp. 475–515.",
+      "metadataSource": "Crossref",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1007/bf00190801",
+      "title": "The cryptanalysis of FEAL-4 with 20 chosen plaintexts",
+      "authors": [
+        "Sean Murphy"
+      ],
+      "year": 1990,
+      "venue": "Journal of Cryptology",
+      "volumeIssue": "2(3)",
+      "pages": "145–154",
+      "catalogId": "CL17474",
+      "citation": "Sean Murphy, “The cryptanalysis of FEAL-4 with 20 chosen plaintexts,” Journal of Cryptology, 2(3), 1990, pp. 145–154.",
+      "metadataSource": "Crossref",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1007/978-3-540-74735-2_31",
+      "title": "PRESENT: An Ultra-Lightweight Block Cipher",
+      "authors": [
+        "A. Bogdanov",
+        "L. R. Knudsen",
+        "G. Leander",
+        "C. Paar",
+        "A. Poschmann",
+        "M. J. B. Robshaw",
+        "Y. Seurin",
+        "C. Vikkelsoe"
+      ],
+      "year": 2007,
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "450–466",
+      "catalogId": "CL14174",
+      "citation": "A. Bogdanov, L. R. Knudsen, G. Leander, C. Paar, A. Poschmann, M. J. B. Robshaw, Y. Seurin and C. Vikkelsoe, “PRESENT: An Ultra-Lightweight Block Cipher,” Lecture Notes in Computer Science, 2007, pp. 450–466.",
+      "metadataSource": "Crossref",
+      "checkedUtc": "2026-12-13"
+    }
+  ]
+}

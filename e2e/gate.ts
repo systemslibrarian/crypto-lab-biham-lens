@@ -531,7 +531,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await page.locator('#student-run').click();
   await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 180_000 });
   await expect(page.locator('#student-wins')).toHaveText('10');
-  await expect(page.locator('#lecture-reading')).toBeVisible();
+  await expect(page.locator('#further-reading')).toBeVisible();
   await scan(page, `${theme} / Challenge exact recovery and Further reading`);
   await page.locator('#student-code').fill('def recover(oracle) -> bytes:\n    return "wrong"\n');
   await page.locator('#student-run').click();

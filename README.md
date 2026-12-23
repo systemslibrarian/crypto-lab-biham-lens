@@ -44,7 +44,7 @@ Download `biham-lens-python-kit.zip` from the Challenge panel, or use [`python/`
 
 ### FEAL-4 extension
 
-The **3 · FEAL-4** tab encrypts 64-bit blocks with FEAL-4's published 64-bit key schedule, traces a chosen difference through its four Feistel rounds, and attacks an encryption oracle in a Web Worker. The default 6 A pairs and 4 B pairs query **20 chosen plaintexts**; an expandable table shows every plaintext pair and oracle reply. A funnel shows surviving partial keys as rounds 4, 3, 2, and 1 are peeled. Every full candidate is then tested against **64 fresh ciphertexts** that were generated after recovery. The verdict shows one fresh plaintext, its ciphertext, and decryption with an equivalent key. These 64 verification queries are separate from the 20 attack queries.
+The **FEAL-4** tab encrypts 64-bit blocks with FEAL-4's published 64-bit key schedule, traces a chosen difference through its four Feistel rounds, and attacks an encryption oracle in a Web Worker. The default 6 A pairs and 4 B pairs query **20 chosen plaintexts**; an expandable table shows every plaintext pair and oracle reply. A funnel shows surviving partial keys as rounds 4, 3, 2, and 1 are peeled. Every full candidate is then tested against **64 fresh ciphertexts** that were generated after recovery. The verdict shows one fresh plaintext, its ciphertext, and decryption with an equivalent key. These 64 verification queries are separate from the 20 attack queries.
 
 The result is **equivalent round-key and whitening material**, sufficient to decrypt unseen blocks. It is **not the 64-bit master key**: the attack never uses or inverts the key schedule. The FEAL engine is separate from the toy SPN engine because the latter ranks 256 subkeys by statistical bias, while FEAL filters a 32-bit effective round-key space by exact differences. Cipher output is cross-checked against [CrypTool 2's FEAL implementation](https://github.com/CrypToolProject/CrypTool-2/blob/main/CrypPlugins/FEAL/FEAL_Algorithms.cs). [Murphy's 1990 paper](https://doi.org/10.1007/BF00190801) describes master-key recovery with at most 20 chosen plaintexts; this panel uses a classroom round-peeling variant.
 
@@ -83,14 +83,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-iron-serpent](https://systemslibrarian.github.io/crypto-lab-iron-serpent/) — the Serpent cipher, co-designed by Biham for differential resistance.
-- [crypto-lab-padding-oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/) — a different chosen-ciphertext attack on AES-CBC.
-- [crypto-lab-collision-vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/) — collision attacks on MD5 and SHA-1.
-- [crypto-lab-vigenere-break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/) — classical statistical cryptanalysis of the Vigenère cipher.
-- [crypto-lab-enigma-forge](https://systemslibrarian.github.io/crypto-lab-enigma-forge/) — Enigma and the Bombe, a historical cryptanalysis story.
-
 ## Build & Verify
 
 Verified on this revision: **53 unit tests passed, 0 failed, 0 skipped** (`node --import tsx --test`); **15 Python-kit tests passed** (`npm test` runs both); **56 browser tests passed, 0 failed, 0 skipped, 0 flaky**, with `--retries=0`. The build also passes both publishing-command tests. The act-6 negative-claim test records Worker seconds as an annotation, not a performance gate.
@@ -118,14 +110,33 @@ PRESENT uses [Bogdanov et al., CHES 2007](https://crypto.orange-labs.fr/papers/c
 
 Labelled independent cross-checks (not published vectors): `0123456789ABCDEF / 00112233445566778899 → 1A6D783F0C184F4D`; `FEDCBA9876543210 / 0123456789ABCDEF0123 → CB7D344F360DE3B1`. The tests also check every permutation position, all byte-table inputs, every key-register reversal, exhaustive S-box facts, and three complete searches whose real suffixes are in the upper half. Browser tests recompute the cipher using a separate table-driven implementation, test fail-closed paths, and scan every act at desktop and 320px. Existing SPN and FEAL gates remain in place. Mutation evidence records builds, assertion kills, restored hashes and restored passing tests.
 
-## Primary Sources
+## Further reading
 
-- **Differential Trace, Live Attack, S-box Analysis, and Challenge:** Eli Biham and Adi Shamir, “Differential Cryptanalysis of DES-like Cryptosystems,” LNCS (1991), pp. 2–21, [doi:10.1007/3-540-38424-3_1](https://doi.org/10.1007/3-540-38424-3_1).
-- **Live Attack and Challenge dependency boundary:** Anne Canteaut, Eran Lambooij, Samuel Neves, Shahram Rasoolzadeh, Yu Sasaki, and Marc Stevens, “Refined Probability of Differential Characteristics Including Dependency Between Multiple Rounds,” *IACR Transactions on Symmetric Cryptology* (2017), pp. 203–227, [doi:10.46586/tosc.v2017.i2.203-227](https://doi.org/10.46586/tosc.v2017.i2.203-227).
-- **Live Attack and Challenge trail verification:** Thomas Peyrin, Quan Quan Tan, Hongyi Zhang, and Chunning Zhou, “Trail-Estimator: An Automated Verifier for Differential Trails in Block Ciphers,” *IACR Transactions on Symmetric Cryptology* 2025(3), pp. 475–515, [doi:10.46586/tosc.v2025.i3.475-515](https://doi.org/10.46586/tosc.v2025.i3.475-515).
-- **FEAL-4:** Sean Murphy, “The cryptanalysis of FEAL-4 with 20 chosen plaintexts,” *Journal of Cryptology* 2(3) (1990), pp. 145–154, [doi:10.1007/bf00190801](https://doi.org/10.1007/bf00190801).
-- **PRESENT and S-box Analysis:** A. Bogdanov, L. R. Knudsen, G. Leander, C. Paar, A. Poschmann, M. J. B. Robshaw, Y. Seurin, and C. Vikkelsoe, “PRESENT: An Ultra-Lightweight Block Cipher,” LNCS (2007), pp. 450–466, [doi:10.1007/978-3-540-74735-2_31](https://doi.org/10.1007/978-3-540-74735-2_31).
+<!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Exhibit 1 — differential trace, Exhibit 2 — live attack, S-box analysis, Challenge.** Eli Biham and Adi Shamir, “Differential Cryptanalysis of DES-like Cryptosystems,” Lecture Notes in Computer Science, 1991, pp. 2–21. [doi:10.1007/3-540-38424-3_1](https://doi.org/10.1007/3-540-38424-3_1). Exhibit 1 — differential trace: The chosen-difference construction and last-round counting show the mechanism visualized by the toy trace. Exhibit 2 — live attack: The attack construction explains why partially decrypting under each last-round guess exposes a differential bias. S-box analysis: The difference-distribution treatment supplies the counting model behind the interactive table. Challenge: The counting method for the last round key in this paper is the attack you write here, on the toy cipher.
+- **Exhibit 2 — live attack, Challenge.** Anne Canteaut, Eran Lambooij, Samuel Neves, Shahram Rasoolzadeh, Yu Sasaki and Marc Stevens, “Refined Probability of Differential Characteristics Including Dependency Between Multiple Rounds,” IACR Transactions on Symmetric Cryptology, 2017, pp. 203–227. [doi:10.46586/tosc.v2017.i2.203-227](https://doi.org/10.46586/tosc.v2017.i2.203-227). Exhibit 2 — live attack: The multi-round analysis shows why a product of local probabilities need not equal the exact fixed-key behavior. Challenge: For a fixed key, the real chance of a difference path can differ from the product of the S-box chances. So the game says which keys it uses instead of promising that the count always works.
+- **Exhibit 2 — live attack, Challenge.** Thomas Peyrin, Quan Quan Tan, Hongyi Zhang and Chunning Zhou, “Trail-Estimator: An Automated Verifier for Differential Trails in Block Ciphers,” IACR Transactions on Symmetric Cryptology, 2025(3), 2025, pp. 475–515. [doi:10.46586/tosc.v2025.i3.475-515](https://doi.org/10.46586/tosc.v2025.i3.475-515). Exhibit 2 — live attack: The constraint-aware verifier and per-key distributions motivate keeping the public model separate from an exact keyed trail. Challenge: Whether a difference path works can depend on the key. In the same way, the game checks the count for every key it draws.
+- **Exhibit 3 — FEAL-4.** Sean Murphy, “The cryptanalysis of FEAL-4 with 20 chosen plaintexts,” Journal of Cryptology, 2(3), 1990, pp. 145–154. [doi:10.1007/bf00190801](https://doi.org/10.1007/bf00190801). Exhibit 3 — FEAL-4: The paper gives the structured-plaintext FEAL-4 attack and its data and computation boundaries.
+- **Exhibit 4 — PRESENT, S-box analysis.** A. Bogdanov, L. R. Knudsen, G. Leander, C. Paar, A. Poschmann, M. J. B. Robshaw, Y. Seurin and C. Vikkelsoe, “PRESENT: An Ultra-Lightweight Block Cipher,” Lecture Notes in Computer Science, 2007, pp. 450–466. [doi:10.1007/978-3-540-74735-2_31](https://doi.org/10.1007/978-3-540-74735-2_31). Exhibit 4 — PRESENT: The specification, active-S-box argument and published vectors are the anchors for the full-cipher panel. S-box analysis: The published four-bit S-box supplies the stronger comparison selected by the toggle.
+
+<!-- END GENERATED FURTHER READING -->
+
+The list lives in `src/reading.json`; `npm run reading:write` writes it here and into the page, and `docs/doi-verification.json` holds one bibliographic record per DOI.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Iron Serpent](https://systemslibrarian.github.io/crypto-lab-iron-serpent/)
+- [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/)
+- [Collision Vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/)
+- [Vigenère Break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/)
+- [Enigma Forge](https://systemslibrarian.github.io/crypto-lab-enigma-forge/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ---
 

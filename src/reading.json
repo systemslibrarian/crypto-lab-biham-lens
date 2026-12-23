@@ -1,0 +1,42 @@
+[
+  {
+    "label": "Exhibit 1 — differential trace, Exhibit 2 — live attack, S-box analysis, Challenge",
+    "citation": "Eli Biham and Adi Shamir, “Differential Cryptanalysis of DES-like Cryptosystems,” Lecture Notes in Computer Science, 1991, pp. 2–21.",
+    "doi": "10.1007/3-540-38424-3_1",
+    "catalogId": "CL13906",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibit 1 — differential trace: The chosen-difference construction and last-round counting show the mechanism visualized by the toy trace. Exhibit 2 — live attack: The attack construction explains why partially decrypting under each last-round guess exposes a differential bias. S-box analysis: The difference-distribution treatment supplies the counting model behind the interactive table. Challenge: The counting method for the last round key in this paper is the attack you write here, on the toy cipher."
+  },
+  {
+    "label": "Exhibit 2 — live attack, Challenge",
+    "citation": "Anne Canteaut, Eran Lambooij, Samuel Neves, Shahram Rasoolzadeh, Yu Sasaki and Marc Stevens, “Refined Probability of Differential Characteristics Including Dependency Between Multiple Rounds,” IACR Transactions on Symmetric Cryptology, 2017, pp. 203–227.",
+    "doi": "10.46586/tosc.v2017.i2.203-227",
+    "catalogId": "CL2229",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibit 2 — live attack: The multi-round analysis shows why a product of local probabilities need not equal the exact fixed-key behavior. Challenge: For a fixed key, the real chance of a difference path can differ from the product of the S-box chances. So the game says which keys it uses instead of promising that the count always works."
+  },
+  {
+    "label": "Exhibit 2 — live attack, Challenge",
+    "citation": "Thomas Peyrin, Quan Quan Tan, Hongyi Zhang and Chunning Zhou, “Trail-Estimator: An Automated Verifier for Differential Trails in Block Ciphers,” IACR Transactions on Symmetric Cryptology, 2025(3), 2025, pp. 475–515.",
+    "doi": "10.46586/tosc.v2025.i3.475-515",
+    "catalogId": "CL1431",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibit 2 — live attack: The constraint-aware verifier and per-key distributions motivate keeping the public model separate from an exact keyed trail. Challenge: Whether a difference path works can depend on the key. In the same way, the game checks the count for every key it draws."
+  },
+  {
+    "label": "Exhibit 3 — FEAL-4",
+    "citation": "Sean Murphy, “The cryptanalysis of FEAL-4 with 20 chosen plaintexts,” Journal of Cryptology, 2(3), 1990, pp. 145–154.",
+    "doi": "10.1007/bf00190801",
+    "catalogId": "CL17474",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibit 3 — FEAL-4: The paper gives the structured-plaintext FEAL-4 attack and its data and computation boundaries."
+  },
+  {
+    "label": "Exhibit 4 — PRESENT, S-box analysis",
+    "citation": "A. Bogdanov, L. R. Knudsen, G. Leander, C. Paar, A. Poschmann, M. J. B. Robshaw, Y. Seurin and C. Vikkelsoe, “PRESENT: An Ultra-Lightweight Block Cipher,” Lecture Notes in Computer Science, 2007, pp. 450–466.",
+    "doi": "10.1007/978-3-540-74735-2_31",
+    "catalogId": "CL14174",
+    "checkedUtc": "2026-12-13",
+    "note": "Exhibit 4 — PRESENT: The specification, active-S-box argument and published vectors are the anchors for the full-cipher panel. S-box analysis: The published four-bit S-box supplies the stronger comparison selected by the toggle."
+  }
+]

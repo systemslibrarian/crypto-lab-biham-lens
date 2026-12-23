@@ -23,7 +23,6 @@ import { seed as seedRng, getSeed as getRngSeed } from './crypto/rng.js';
 import { getPermutation } from './crypto/permutation.js';
 import { initFealTab } from './feal-tab.js';
 import { initPresentTab } from './present-tab.js';
-import { readingSectionMarkup } from './reading.js';
 
 // ============================================================================
 // Application State
@@ -104,7 +103,6 @@ function initializeApp() {
   // Ground the attack's target Δ in the real cipher on first load so the
   // default value is a derived characteristic, not an opaque magic constant.
   deriveCharacteristicFromCipher(true);
-  byId<HTMLElement>('lecture-reading').innerHTML = readingSectionMarkup();
   activateFragment();
   window.addEventListener('hashchange', activateFragment);
   document.documentElement.dataset.appReady = 'true';
@@ -130,11 +128,14 @@ function setupEventListeners() {
   // Tabs (click + keyboard nav, WAI-ARIA pattern).
   const tabButtons = document.querySelectorAll('.tab-button');
   tabButtons.forEach((button) => {
-    button.addEventListener('click', () => {
+    button.addEventListener('click', (event) => {
       const tabName = button.getAttribute('data-tab')!;
       switchTab(tabName);
       if (tabName === 'challenge') history.replaceState(null, '', '#challenge');
       else if (location.hash === '#challenge') history.replaceState(null, '', location.pathname + location.search);
+      // A pointer click brings the panel it opened to just under the top bar (scroll-margin-top
+      // in style.css). Keyboard activation (detail 0) and the arrow keys leave the tab in view.
+      if ((event as MouseEvent).detail > 0) byId(tabName).scrollIntoView({ block: 'start' });
     });
   });
 

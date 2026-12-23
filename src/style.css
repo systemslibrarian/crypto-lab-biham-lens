@@ -119,16 +119,22 @@ body {
   outline: none;
 }
 
+/* The one content column: hero, callout, strip, exhibits, Further reading, Related demos
+   and the verse all take their left and right edges from here. */
 #app {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
 }
 
 /* Local vars map the fleet tokens onto this demo's theme:
    --text -> --text-primary, --text-dim -> --text-secondary,
    --accent -> --accent-tertiary (cyan data accent, AA in both themes). */
-.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;padding:0 clamp(1rem,4vw,2rem);}
+.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
 .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
 .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;color:var(--text-primary);}
 .cl-hero-sub{margin:.4rem 0 0;font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;opacity:.85;color:var(--text-primary);}
@@ -169,49 +175,68 @@ body {
   outline-offset: 2px;
 }
 
-/* Tab Navigation */
-.tabs {
+/* Exhibit strip: the shared look of every lab, here on the tab list. --strip-line is the
+   cell boundary: 4.12:1 on the page, 3.71:1 on a cell, 3.19:1 on a hovered cell. Each cell
+   draws its own top and left line as a real border, which e2e/nontext.ts can measure; the
+   list draws the right and bottom edge. */
+.exhibit-strip {
+  --strip-line: var(--control-border);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 1.25rem 0;
+  padding: 0;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip-item {
   display: flex;
-  background-color: var(--bg-secondary);
-  border-bottom: 1px solid var(--border);
-  flex-wrap: wrap;
-  gap: 2px;
-  padding: 0 1rem;
-}
-
-.tab-button {
-  background-color: transparent;
-  border: 1px solid var(--control-border);
-  color: var(--text-secondary);
-  padding: 1rem 1.5rem;
-  cursor: pointer;
-  font-size: 0.95rem;
-  font-weight: 500;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-top: 1px solid var(--strip-line);
+  border-left: 1px solid var(--strip-line);
   border-bottom: 3px solid transparent;
-  transition: all 0.3s ease;
-  white-space: nowrap;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  min-height: 44px;
-  min-width: 44px;
-}
-
-.tab-button:hover {
+  border-radius: 0;
+  background: var(--bg-secondary);
   color: var(--text-primary);
-  background-color: var(--bg-tertiary);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
 }
-
-.tab-button.active {
-  color: var(--accent-primary);
-  border-bottom-color: var(--accent-primary);
-  background-color: rgba(255, 59, 92, 0.05);
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-secondary); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent-tertiary) 8%, var(--bg-secondary)); }
+/* Inside the cell: the list clips its children, so a ring drawn outside would be cut off. */
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent-tertiary); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"] { border-bottom-color: var(--accent-tertiary); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent-tertiary); }
+/* Eight cells: two rows of four on a tablet, four rows of two on a phone. */
+@media (max-width: 1000px) {
+  .exhibit-strip { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-
+@media (max-width: 760px) {
+  .exhibit-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (forced-colors: active) {
+  .exhibit-strip-item[aria-selected="true"] { border-bottom-color: Highlight; }
+}
 
 /* Tab Content */
 .tab-content {
   display: none;
   flex: 1;
+  /* A click in the exhibit strip scrolls here; the margin clears the sticky top bar. */
+  scroll-margin-top: 5rem;
   animation: fadeIn 0.3s ease;
 }
 
@@ -229,9 +254,7 @@ body {
 }
 
 .tab-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 2rem 0;
   width: 100%;
 }
 
@@ -1416,20 +1439,38 @@ h4 {
   color: var(--text-primary);
 }
 
-/* Footer */
-.scripture-footer {
-  background-color: var(--bg-secondary);
-  border-top: 1px solid var(--border);
-  padding: 2rem 1rem;
-  text-align: center;
-  margin-top: auto;
-  color: var(--text-secondary);
+/* The end of the page: Further reading, Related demos and the verse, after <main> in the
+   #app column, so all three share the exhibits' edges. */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-secondary);
 }
-
-.scripture-footer p {
-  margin-bottom: 0;
-  font-size: 0.85rem;
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-secondary); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+#further-reading a { color: var(--accent-tertiary); }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent-tertiary);
+  text-decoration: none;
 }
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent-tertiary); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-secondary); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
 
 /* Responsive */
 
@@ -1456,26 +1497,6 @@ h4 {
 
   h2 {
     font-size: 1.4rem;
-  }
-
-  .tabs {
-    gap: 0;
-    padding: 0;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .tabs::-webkit-scrollbar {
-    display: none;
-  }
-
-  .tab-button {
-    flex: 0 0 auto;
-    padding: 0.8rem 1rem;
-    font-size: 0.8rem;
-    min-width: 44px;
-    min-height: 44px;
   }
 
   .attack-container {
@@ -1553,8 +1574,22 @@ h4 {
     font-size: 1.2rem;
   }
 
+  /* The column gives the exhibits a half-rem edge on a phone; the hero, which has no
+     card around its text, keeps a full rem. */
+  #app {
+    padding: 0 0.5rem;
+  }
+
+  .cl-hero {
+    padding: 0 0.5rem;
+  }
+
   .tab-inner {
-    padding: 1rem 0.5rem;
+    padding: 1rem 0;
+  }
+
+  #further-reading {
+    padding: 1rem .9rem .85rem;
   }
 
   .sbox-grid {
@@ -1583,7 +1618,6 @@ h4 {
 }
 
 /* Reduced motion */
-.feal-panel { max-width: 1120px; }
 .feal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .feal-card { min-width: 0; background: var(--bg-secondary); border: 1px solid var(--border-light); border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; }
 .feal-card h3 { margin-bottom: .75rem; border-left: 3px solid var(--accent-tertiary); padding-left: .6rem; }
@@ -1651,9 +1685,8 @@ h4 {
 
 /* Print styles */
 @media print {
-  .tabs,
-  .btn,
-  .tab-button {
+  .exhibit-strip,
+  .btn {
     display: none;
   }
   
@@ -1688,7 +1721,7 @@ h4 {
 #differentialMode:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; }
 
 .challenge-callout {
-  margin: 0 clamp(1rem, 4vw, 2rem) 1rem;
+  margin: 0;
   border: 1px solid var(--accent-tertiary);
   border-radius: 8px;
   background: color-mix(in srgb, var(--accent-tertiary) 9%, var(--bg-secondary));
@@ -1723,30 +1756,11 @@ h4 {
   --ok: var(--success);
   --ok-bg: #0b2b1c;
   --ok-ink: #c8f9df;
-  max-width: 1200px;
-  margin: 0 auto;
   padding: 2rem 1rem;
 }
 
-.lecture-reading {
-  width: min(1200px, calc(100% - 2rem));
-  margin: 2rem auto;
-  padding: 1.25rem;
-  border: 1px solid var(--border-light);
-  border-radius: 10px;
-  background: var(--bg-secondary);
-}
-.lecture-reading h2 { margin-bottom: .4rem; }
-.lecture-reading > p { color: var(--text-secondary); }
-.reading-list { display: grid; gap: 1rem; margin: 1rem 0 0; padding-left: 1.4rem; }
-.reading-list li { padding-left: .25rem; color: var(--text-primary); }
-.reading-list a { color: var(--accent-tertiary); overflow-wrap: anywhere; }
-.reading-refs { display: block; color: var(--accent-secondary); font-weight: 700; }
-.reading-why { margin: .25rem 0 0; color: var(--text-secondary); }
-
 @media (max-width: 480px) {
   #challenge { padding: 1rem .5rem; }
-  .lecture-reading { width: calc(100% - 1rem); padding: 1rem .75rem; }
 }
 
 /* Student Challenge: keep ->, <= and == as separate signs that a beginner can type. */

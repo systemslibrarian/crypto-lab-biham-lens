@@ -6,13 +6,15 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "build": "npm run test:publish-request && tsc && vite build",
+    "build": "npm run reading:check && npm run test:publish-request && tsc && vite build",
     "preview": "vite preview",
     "test": "node --import tsx --test src/**/*.test.ts && npm run test:python",
     "test:python": "python3 -B -m unittest discover -s python/tests",
     "test:a11y": "playwright test",
     "deploy": "gh workflow run pages.yml --repo systemslibrarian/crypto-lab-biham-lens --ref main",
     "test:publish-request": "node --test tests/publish-request.node.mjs",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check",
     "test:challenge-mutations": "node scripts/check-challenge-mutations.mjs"
   },
   "devDependencies": {

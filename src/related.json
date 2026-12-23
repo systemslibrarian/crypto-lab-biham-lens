@@ -1,0 +1,7 @@
+[
+  {"id": "iron-serpent", "title": "Iron Serpent"},
+  {"id": "padding-oracle", "title": "Padding Oracle"},
+  {"id": "collision-vault", "title": "Collision Vault"},
+  {"id": "vigenere-break", "title": "Vigenère Break"},
+  {"id": "enigma-forge", "title": "Enigma Forge"}
+]

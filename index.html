@@ -153,15 +153,15 @@
             <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
         </aside>
 
-        <nav class="tabs" role="tablist" aria-label="Demo sections">
-            <button class="tab-button active" data-tab="trace" role="tab" aria-selected="true" aria-controls="trace" id="tab-trace">1 · Differential Trace</button>
-            <button class="tab-button" data-tab="attack" role="tab" aria-selected="false" aria-controls="attack" id="tab-attack" tabindex="-1">2 · Live Attack</button>
-            <button class="tab-button" data-tab="feal" role="tab" aria-selected="false" aria-controls="feal" id="tab-feal" tabindex="-1">3 · FEAL-4</button>
-            <button class="tab-button" data-tab="present" role="tab" aria-selected="false" aria-controls="present" id="tab-present" tabindex="-1">4 · PRESENT</button>
-            <button class="tab-button" data-tab="sbox" role="tab" aria-selected="false" aria-controls="sbox" id="tab-sbox" tabindex="-1">S-box Analysis</button>
-            <button class="tab-button" data-tab="history" role="tab" aria-selected="false" aria-controls="history" id="tab-history" tabindex="-1">Historical Impact</button>
-            <button class="tab-button" data-tab="serpent" role="tab" aria-selected="false" aria-controls="serpent" id="tab-serpent" tabindex="-1">Why Serpent Survived</button>
-            <button class="tab-button" data-tab="challenge" role="tab" aria-selected="false" aria-controls="challenge" id="tab-challenge" tabindex="-1">Challenge</button>
+        <nav class="exhibit-strip" role="tablist" aria-label="Demo sections">
+            <button class="tab-button exhibit-strip-item active" data-tab="trace" role="tab" aria-selected="true" aria-controls="trace" id="tab-trace"><span class="exhibit-strip-num" aria-hidden="true">01</span> Differential Trace</button>
+            <button class="tab-button exhibit-strip-item" data-tab="attack" role="tab" aria-selected="false" aria-controls="attack" id="tab-attack" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">02</span> Live Attack</button>
+            <button class="tab-button exhibit-strip-item" data-tab="feal" role="tab" aria-selected="false" aria-controls="feal" id="tab-feal" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">03</span> FEAL-4</button>
+            <button class="tab-button exhibit-strip-item" data-tab="present" role="tab" aria-selected="false" aria-controls="present" id="tab-present" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">04</span> PRESENT</button>
+            <button class="tab-button exhibit-strip-item" data-tab="sbox" role="tab" aria-selected="false" aria-controls="sbox" id="tab-sbox" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">05</span> S-box Analysis</button>
+            <button class="tab-button exhibit-strip-item" data-tab="history" role="tab" aria-selected="false" aria-controls="history" id="tab-history" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">06</span> Historical Impact</button>
+            <button class="tab-button exhibit-strip-item" data-tab="serpent" role="tab" aria-selected="false" aria-controls="serpent" id="tab-serpent" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">07</span> Why Serpent Survived</button>
+            <button class="tab-button exhibit-strip-item" data-tab="challenge" role="tab" aria-selected="false" aria-controls="challenge" id="tab-challenge" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">08</span> Challenge</button>
         </nav>
 
         <main id="main-content">
@@ -673,17 +673,45 @@
             </div>
         </div>
         <div id="challenge" class="tab-content" role="tabpanel" aria-labelledby="tab-challenge" tabindex="0"></div>
-        <section class="research-context" id="reduced-chacha" aria-labelledby="chacha-research-heading" style="padding:1.25rem;margin-top:1.5rem;line-height:1.7">
+        <section class="research-context" id="reduced-chacha" aria-labelledby="chacha-research-heading" style="padding:1.25rem 0;margin-top:1.5rem;line-height:1.7">
 <h2 id="chacha-research-heading">Research context: reduced-round ChaCha</h2>
 <p><a style="color:inherit;text-decoration:underline" href="https://eprint.iacr.org/2025/437" target="_blank" rel="noopener noreferrer">EUROCRYPT 2025: Improved Cryptanalysis of ChaCha — Beating PNBs with Bit Puncturing</a> studies differential-linear attacks on 6, 7 and 7.5 rounds. Its reported costs are paper estimates, not browser measurements. This does not break the full 20-round ChaCha20 construction.</p>
 <p>The <a style="color:inherit;text-decoration:underline" href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/">ChaCha20 Stream</a> encryption path remains 20 rounds (80 quarter-round operations per block), with RFC 8439 controls. <a style="color:inherit;text-decoration:underline" href="https://systemslibrarian.github.io/crypto-lab-matsui-line/">Matsui Line</a> and <a style="color:inherit;text-decoration:underline" href="https://systemslibrarian.github.io/crypto-lab-biham-lens/">Biham Lens</a> teach linear and differential attacks at their own toy/published-cipher scales; they do not execute this ChaCha attack. Reviewed 12 October 2026.</p>
 </section>
 </main>
 
-        <section id="lecture-reading" class="lecture-reading" aria-labelledby="lecture-reading-title"></section>
+        <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Exhibit 1 — differential trace, Exhibit 2 — live attack, S-box analysis, Challenge.</strong> Eli Biham and Adi Shamir, “Differential Cryptanalysis of DES-like Cryptosystems,” Lecture Notes in Computer Science, 1991, pp. 2–21. <a href="https://doi.org/10.1007/3-540-38424-3_1" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-38424-3_1</a>. Exhibit 1 — differential trace: The chosen-difference construction and last-round counting show the mechanism visualized by the toy trace. Exhibit 2 — live attack: The attack construction explains why partially decrypting under each last-round guess exposes a differential bias. S-box analysis: The difference-distribution treatment supplies the counting model behind the interactive table. Challenge: The counting method for the last round key in this paper is the attack you write here, on the toy cipher.</li>
+      <li><strong>Exhibit 2 — live attack, Challenge.</strong> Anne Canteaut, Eran Lambooij, Samuel Neves, Shahram Rasoolzadeh, Yu Sasaki and Marc Stevens, “Refined Probability of Differential Characteristics Including Dependency Between Multiple Rounds,” IACR Transactions on Symmetric Cryptology, 2017, pp. 203–227. <a href="https://doi.org/10.46586/tosc.v2017.i2.203-227" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2017.i2.203-227</a>. Exhibit 2 — live attack: The multi-round analysis shows why a product of local probabilities need not equal the exact fixed-key behavior. Challenge: For a fixed key, the real chance of a difference path can differ from the product of the S-box chances. So the game says which keys it uses instead of promising that the count always works.</li>
+      <li><strong>Exhibit 2 — live attack, Challenge.</strong> Thomas Peyrin, Quan Quan Tan, Hongyi Zhang and Chunning Zhou, “Trail-Estimator: An Automated Verifier for Differential Trails in Block Ciphers,” IACR Transactions on Symmetric Cryptology, 2025(3), 2025, pp. 475–515. <a href="https://doi.org/10.46586/tosc.v2025.i3.475-515" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2025.i3.475-515</a>. Exhibit 2 — live attack: The constraint-aware verifier and per-key distributions motivate keeping the public model separate from an exact keyed trail. Challenge: Whether a difference path works can depend on the key. In the same way, the game checks the count for every key it draws.</li>
+      <li><strong>Exhibit 3 — FEAL-4.</strong> Sean Murphy, “The cryptanalysis of FEAL-4 with 20 chosen plaintexts,” Journal of Cryptology, 2(3), 1990, pp. 145–154. <a href="https://doi.org/10.1007/bf00190801" target="_blank" rel="noopener noreferrer">doi:10.1007/bf00190801</a>. Exhibit 3 — FEAL-4: The paper gives the structured-plaintext FEAL-4 attack and its data and computation boundaries.</li>
+      <li><strong>Exhibit 4 — PRESENT, S-box analysis.</strong> A. Bogdanov, L. R. Knudsen, G. Leander, C. Paar, A. Poschmann, M. J. B. Robshaw, Y. Seurin and C. Vikkelsoe, “PRESENT: An Ultra-Lightweight Block Cipher,” Lecture Notes in Computer Science, 2007, pp. 450–466. <a href="https://doi.org/10.1007/978-3-540-74735-2_31" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-74735-2_31</a>. Exhibit 4 — PRESENT: The specification, active-S-box argument and published vectors are the anchors for the full-cipher panel. S-box analysis: The published four-bit S-box supplies the stronger comparison selected by the toggle.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+
+        <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-iron-serpent/">Iron Serpent</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-padding-oracle/">Padding Oracle</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-collision-vault/">Collision Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-vigenere-break/">Vigenère Break</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-enigma-forge/">Enigma Forge</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
         <footer class="scripture-footer">
-            <p class="footer-links">Related demos: <a href="https://systemslibrarian.github.io/crypto-lab-iron-serpent/" target="_blank" rel="noopener noreferrer">the Serpent cipher, co-designed by Biham for differential resistance</a> · <a href="https://systemslibrarian.github.io/crypto-lab-padding-oracle/" target="_blank" rel="noopener noreferrer">a different chosen-ciphertext attack on AES-CBC</a> · <a href="https://systemslibrarian.github.io/crypto-lab-collision-vault/" target="_blank" rel="noopener noreferrer">collision attacks on MD5 and SHA-1</a> · <a href="https://systemslibrarian.github.io/crypto-lab-vigenere-break/" target="_blank" rel="noopener noreferrer">classical statistical cryptanalysis of the Vigenère cipher</a> · <a href="https://systemslibrarian.github.io/crypto-lab-enigma-forge/" target="_blank" rel="noopener noreferrer">Enigma and the Bombe, a historical cryptanalysis story</a></p>
             <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
         </footer>
     </div>
