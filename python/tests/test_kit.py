@@ -1,4 +1,5 @@
 import copy
+import gc
 import json
 import subprocess
 import sys
@@ -214,24 +215,34 @@ class KitTests(unittest.TestCase):
                 play(source, self.game(), time_limit=0.5 if "while True" in source else 20.0)
 
     def test_the_game_is_not_in_the_programs_process(self):
-        # Searching the program's own process finds no game object: the keys stay in run_game.py.
+        # A program that searches its own process for the game object, and reads K4 from it.
+        # It wins if it finds the game; it returns 7 (K4 here is 164) only when it finds none.
         search = (
             "import gc, sys\n"
             "def recover(oracle):\n"
-            "    found = [o for o in gc.get_objects() if type(o).__name__ == 'RecoverGame']\n"
-            "    frames, f = 0, sys._getframe()\n"
+            "    for o in gc.get_objects():\n"
+            "        if type(o).__name__ == 'RecoverGame':\n"
+            "            return bytes([o._expected])\n"
+            "    f = sys._getframe()\n"
             "    while f is not None:\n"
-            "        frames += any(type(v).__name__ == 'RecoverGame' for v in f.f_locals.values())\n"
+            "        for v in list(f.f_locals.values()):\n"
+            "            if type(v).__name__ == 'RecoverGame':\n"
+            "                return bytes([v._expected])\n"
             "        f = f.f_back\n"
-            "    return bytes([len(found) + frames + 7])\n"
+            "    return bytes([7])\n"
         )
-        keys = tuple(self.independent["round_keys"])  # K4 is 164; the program returns 7 when it finds nothing
+        keys = tuple(self.independent["round_keys"])
+        self.assertNotEqual(keys[4], 7)
+        # Through run_game.py the game stays in this process, so the search finds nothing and loses.
         self.assertFalse(play(search, self.game(keys)).won)
-        # The same search does find a game made in its own process.
+        # The same search does find a game made in its own process, and reads its K4.
         namespace = {}
         exec(search, namespace)
         local = self.game(keys)
-        self.assertNotEqual(namespace["recover"](None), bytes([7]))
+        found = namespace["recover"](None)
+        self.assertNotEqual(found, bytes([7]))
+        live = {o._expected for o in gc.get_objects() if isinstance(o, oracle.RecoverGame)}
+        self.assertIn(found[0], live)
         del local
 
     def test_run_game_command(self):
