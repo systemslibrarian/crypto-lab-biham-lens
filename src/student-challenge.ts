@@ -24,7 +24,7 @@ const exercise: StudentExercise<Uint8Array> = {
   },
   card: withReading('challenge', {
     construction:
-      'The lab’s toy cipher: 8-bit blocks, four rounds with the weak S-box, then a last key XOR with K4. In the Differential Trace and Live Attack tabs, one 16-bit master key gives all five round keys, so a program could simply try all 65,536 master keys. Here the five round keys are independent random bytes (2⁴⁰ keys), far too many to try one by one.',
+      'The lab’s toy cipher: 8-bit blocks, four rounds with the weak S-box, then a last key XOR with K4. In the Differential Trace and Live Attack tabs, one 16-bit master key gives all five round keys, so a program could simply try all 65,536 master keys. Here the five round keys are independent random bytes (2⁴⁰ keys), far too many to try one by one. A meet-in-the-middle program also wins here, without counting any differences: it encrypts two rounds forward for every choice of K0 and K1, undoes two rounds for every choice of K4 and K3, and looks for two halves that differ by the same byte, K2, for every plaintext. The differential attack that this lab teaches is the one in Game below.',
     game: 'For each of the 256 guesses of K4, undo the key XOR and the S-box on both ciphertexts of every pair. Count the pairs whose two results differ by 0x12. Return the guess with the highest count.',
     budget: 'info(None) once and pairs(None) once. pairs returns all 128 pairs, so every one-byte plaintext appears exactly once.',
     predict: 'Before you run: how many of 10 games will the worked program win? How often would a byte chosen without looking at the pairs win?',
